@@ -434,3 +434,11 @@
     .voca-screens-hero .voca-screen+.voca-screen{margin-top:0}
   }
 }
+
+@layer refinement {
+  @media(max-width:650px){
+    .project-page .site-footer{display:flex;flex-direction:column;align-items:flex-start;gap:14px;font-size:14px}
+    .project-page .site-footer>a{max-width:100%;overflow-wrap:anywhere}
+    .project-page .site-footer .storage-notice{flex-basis:auto;text-align:left}
+  }
+}

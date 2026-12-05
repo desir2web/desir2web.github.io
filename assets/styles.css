@@ -442,3 +442,11 @@
     .project-page .site-footer .storage-notice{flex-basis:auto;text-align:left}
   }
 }
+
+@layer refinement {
+  .app-store-link{display:table;margin-top:30px;margin-bottom:12px;border-radius:8px}
+  .app-store-link img{display:block;height:48px;width:auto;max-width:none}
+  .app-store-link .app-store-en{display:none}
+  html[lang=en] .app-store-link .app-store-ru{display:none}
+  html[lang=en] .app-store-link .app-store-en{display:block}
+}

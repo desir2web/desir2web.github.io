@@ -11,6 +11,7 @@ const copy = {
   }
 };
 Object.assign(copy.en, {
+  "vocaEulaLink": "Terms of Use (EULA)",
   "vocaSupportLink": "Customer Support",
   "vocaPrivacyLink": "Privacy policy",
   "vocaFreeNote": "The app is free. Support is entirely optional — every feature is available without payment.",

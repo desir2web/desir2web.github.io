@@ -23,6 +23,7 @@ jobs:
           cp -R assets vocaword _site/
           mkdir _site/artworkout
           cp artworkout/index.html _site/artworkout/
+          cp -R artworkout/output _site/artworkout/
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site

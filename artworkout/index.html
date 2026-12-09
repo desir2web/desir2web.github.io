@@ -421,9 +421,6 @@ button:active{filter:brightness(.94)}
 #results .share-art{width:236px;height:420px;flex:none}
 
 /* Unified prototype controls above the application viewport. */
-.prototype-heading{display:flex;align-items:center;gap:24px;margin:0 12px 14px}
-.prototype-heading .brand{flex:none}
-.prototype-heading .footer{display:flex;align-items:center;gap:24px;margin:0 0 0 auto}
 .prototype-controls{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 12px 18px;padding:14px 16px;background:#fff;border:1px solid #d8dce3;border-radius:14px}
 .prototype-controls .toolbar{margin:0;gap:6px;flex:none;white-space:nowrap;font-size:12px}
 .prototype-controls .control,.prototype-controls select{padding:8px}
@@ -462,17 +459,38 @@ button:active{filter:brightness(.94)}
 #courses.daily-open .daily-card .daily-state.coming{top:196px;bottom:auto;left:12px;font-size:18px;padding:4px 8px}
 #courses .daily-card .daily-state .soon-icon{display:block;position:static;width:18px;height:18px;padding:0;object-fit:contain;border-radius:0;background:none}
 #courses.daily-open .daily-card .daily-state .soon-icon{width:20px;height:20px}
+
+/* Presentation navigation and companion pages. */
+[hidden]{display:none!important}
+.presentation-nav{display:flex;gap:4px;background:#dedee5;padding:4px;border-radius:12px;width:max-content}
+.presentation-nav button,.series-tabs button{border:0;background:transparent;border-radius:8px;padding:10px 20px;font:600 14px system-ui;color:#646975}
+.presentation-nav button[aria-selected="true"],.series-tabs button[aria-selected="true"]{background:white;color:#111;box-shadow:0 2px 5px #00000012}
+.presentation-header{margin:0 12px 18px}
+.banner-controls{display:flex;align-items:center;gap:18px;margin:0 12px 24px;padding:14px 16px;border:1px solid #d8dce3;border-radius:14px;background:white;font:14px system-ui}
+.series-label{font-size:12px;font-weight:650;color:#7a8490}
+.series-tabs{display:flex;gap:2px;background:#eeeef2;padding:3px;border-radius:10px}
+.series-tabs button{font-size:12px;padding:8px 14px}
+.banner-download{margin-left:auto;color:#4d5666;font-size:12px;text-decoration:none;padding:9px 12px;border:1px solid #d8dce3;border-radius:9px}
+.banner-series h2{font:700 20px system-ui;margin:28px 12px 16px}
+.banner-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:start;gap:16px;margin:0 12px 34px}
+.banner-item{margin:0;padding:8px;background:white;border:1px solid #d8dce3;border-radius:14px;min-width:0}
+.banner-item>a{display:block}
+.banner-item img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain;border-radius:8px}
+.banner-item figcaption{padding:10px 4px 6px;font:12px/1.45 system-ui;color:#343b46}
+.banner-item figcaption a{display:block;color:#737d8c;font-size:11px;margin-top:5px;text-decoration:none}
+.description-sheet{margin:0 12px;padding:40px 48px;background:white;border:1px solid #d8dce3;border-radius:16px;font:17px/1.75 system-ui;color:#343b46}
+.description-sheet p{max-width:920px;margin:0 auto 22px}
+.description-sheet p:last-child{margin-bottom:0}
+.description-sheet .description-lead{font-size:21px;font-weight:650;line-height:1.5;color:#111}
+.description-sheet hr{border:0;border-top:1px solid #e6e8ed;margin:34px auto;max-width:920px}
 </style></head><body>
 <main class="workspace">
-<header class="prototype-heading">
-<span class="brand">ArtWorkout <span class="meta">/ iPad · 1180 × 820 · HTML</span>
-</span>
-<div class="footer">
-<span id="caption">
-</span>
-<span>← → — экраны · Esc — курсы · H — зоны клика</span>
-</div>
-</header>
+<header class="presentation-header"><nav class="presentation-nav" role="tablist" aria-label="Разделы проекта">
+<button id="tab-prototype" role="tab" aria-selected="true" aria-controls="panel-prototype" data-project-tab="prototype">Прототип</button>
+<button id="tab-banners" role="tab" aria-selected="false" aria-controls="panel-banners" data-project-tab="banners" tabindex="-1">Баннеры</button>
+<button id="tab-description" role="tab" aria-selected="false" aria-controls="panel-description" data-project-tab="description" tabindex="-1">Описание</button>
+</nav></header>
+<section id="panel-prototype" role="tabpanel" aria-labelledby="tab-prototype">
 <div class="prototype-controls" aria-label="Управление прототипом">
 <nav class="toolbar">
 <button class="control" id="back">←</button>
@@ -621,6 +639,22 @@ button:active{filter:brightness(.94)}
 </div>
 
 
+</section>
+<section id="panel-banners" role="tabpanel" aria-labelledby="tab-banners" hidden>
+<div class="banner-controls"><span class="series-label">Серия баннеров</span><div class="series-tabs" role="tablist" aria-label="Серия баннеров"><button role="tab" aria-selected="true" aria-controls="banner-series-1" data-banner-series="1">Иллюстрации проекта</button><button role="tab" aria-selected="false" aria-controls="banner-series-2" data-banner-series="2" tabindex="-1">Персонажи маркетинга</button></div><a class="banner-download" id="banner-download" href="output/artworkout-social-banners.zip" download>Скачать серию ZIP</a></div>
+<div class="banner-series" id="banner-series-1"><h2>Завершение урока</h2><div class="banner-grid"><figure class="banner-item"><a href="output/social-banners/lesson-01.png" target="_blank" rel="noopener"><img src="output/social-banners/lesson-01.png" alt="Урок пройден" loading="lazy" width="1080" height="1080"></a><figcaption>1. Урок пройден<a href="output/social-banners/lesson-01.png" download>Скачать PNG · 1080×1080</a></figcaption></figure><figure class="banner-item"><a href="output/social-banners/lesson-02.png" target="_blank" rel="noopener"><img src="output/social-banners/lesson-02.png" alt="Прогресс в деталях" loading="lazy" width="1080" height="1080"></a><figcaption>2. Прогресс в деталях<a href="output/social-banners/lesson-02.png" download>Скачать PNG · 1080×1080</a></figcaption></figure><figure class="banner-item"><a href="output/social-banners/lesson-03.png" target="_blank" rel="noopener"><img src="output/social-banners/lesson-03.png" alt="Поделись рисунком" loading="lazy" width="1080" height="1080"></a><figcaption>3. Поделись рисунком<a href="output/social-banners/lesson-03.png" download>Скачать PNG · 1080×1080</a></figcaption></figure><figure class="banner-item"><a href="output/social-banners/lesson-04.png" target="_blank" rel="noopener"><img src="output/social-banners/lesson-04.png" alt="Следующий урок" loading="lazy" width="1080" height="1080"></a><figcaption>4. Следующий урок<a href="output/social-banners/lesson-04.png" download>Скачать PNG · 1080×1080</a></figcaption></figure><figure class="banner-item"><a href="output/social-banners/lesson-05.png" target="_blank" rel="noopener"><img src="output/social-banners/lesson-05.png" alt="Попробуй ещё раз" loading="lazy" width="1080" height="1080"></a><figcaption>5. Попробуй ещё раз<a href="output/social-banners/lesson-05.png" download>Скачать PNG · 1080×1080</a></figcaption></figure></div><h2>Daily Tasks</h2><div class="banner-grid"><figure class="banner-item"><a href="output/social-banners/daily-01.png" target="_blank" rel="noopener"><img src="output/social-banners/daily-01.png" alt="Три урока дня" loading="lazy" width="1080" height="1080"></a><figcaption>1. Три урока дня<a href="output/social-banners/daily-01.png" download>Скачать PNG · 1080×1080</a></figcaption></figure><figure class="banner-item"><a href="output/social-banners/daily-02.png" target="_blank" rel="noopener"><img src="output/social-banners/daily-02.png" alt="Каждый день" loading="lazy" width="1080" height="1080"></a><figcaption>2. Каждый день<a href="output/social-banners/daily-02.png" download>Скачать PNG · 1080×1080</a></figcaption></figure><figure class="banner-item"><a href="output/social-banners/daily-03.png" target="_blank" rel="noopener"><img src="output/social-banners/daily-03.png" alt="История и пропущенные" loading="lazy" width="1080" height="1080"></a><figcaption>3. История и пропущенные<a href="output/social-banners/daily-03.png" download>Скачать PNG · 1080×1080</a></figcaption></figure><figure class="banner-item"><a href="output/social-banners/daily-04.png" target="_blank" rel="noopener"><img src="output/social-banners/daily-04.png" alt="Что будет завтра" loading="lazy" width="1080" height="1080"></a><figcaption>4. Что будет завтра<a href="output/social-banners/daily-04.png" download>Скачать PNG · 1080×1080</a></figcaption></figure><figure class="banner-item"><a href="output/social-banners/daily-05.png" target="_blank" rel="noopener"><img src="output/social-banners/daily-05.png" alt="Все три готовы" loading="lazy" width="1080" height="1080"></a><figcaption>5. Все три готовы<a href="output/social-banners/daily-05.png" download>Скачать PNG · 1080×1080</a></figcaption></figure></div></div><div class="banner-series" id="banner-series-2" hidden><h2>Завершение урока</h2><div class="banner-grid"><figure class="banner-item"><a href="output/social-banners-marketing/lesson-06.png" target="_blank" rel="noopener"><img src="output/social-banners-marketing/lesson-06.png" alt="Урок пройден" loading="lazy" width="1080" height="1080"></a><figcaption>1. Урок пройден<a href="output/social-banners-marketing/lesson-06.png" download>Скачать PNG · 1080×1080</a></figcaption></figure><figure class="banner-item"><a href="output/social-banners-marketing/lesson-07.png" target="_blank" rel="noopener"><img src="output/social-banners-marketing/lesson-07.png" alt="Прогресс в деталях" loading="lazy" width="1080" height="1080"></a><figcaption>2. Прогресс в деталях<a href="output/social-banners-marketing/lesson-07.png" download>Скачать PNG · 1080×1080</a></figcaption></figure><figure class="banner-item"><a href="output/social-banners-marketing/lesson-08.png" target="_blank" rel="noopener"><img src="output/social-banners-marketing/lesson-08.png" alt="Поделись рисунком" loading="lazy" width="1080" height="1080"></a><figcaption>3. Поделись рисунком<a href="output/social-banners-marketing/lesson-08.png" download>Скачать PNG · 1080×1080</a></figcaption></figure><figure class="banner-item"><a href="output/social-banners-marketing/lesson-09.png" target="_blank" rel="noopener"><img src="output/social-banners-marketing/lesson-09.png" alt="Попробуй ещё раз" loading="lazy" width="1080" height="1080"></a><figcaption>4. Попробуй ещё раз<a href="output/social-banners-marketing/lesson-09.png" download>Скачать PNG · 1080×1080</a></figcaption></figure><figure class="banner-item"><a href="output/social-banners-marketing/lesson-10.png" target="_blank" rel="noopener"><img src="output/social-banners-marketing/lesson-10.png" alt="Следующий рисунок" loading="lazy" width="1080" height="1080"></a><figcaption>5. Следующий рисунок<a href="output/social-banners-marketing/lesson-10.png" download>Скачать PNG · 1080×1080</a></figcaption></figure></div><h2>Daily Tasks</h2><div class="banner-grid"><figure class="banner-item"><a href="output/social-banners-marketing/daily-06.png" target="_blank" rel="noopener"><img src="output/social-banners-marketing/daily-06.png" alt="Три урока дня" loading="lazy" width="1080" height="1080"></a><figcaption>1. Три урока дня<a href="output/social-banners-marketing/daily-06.png" download>Скачать PNG · 1080×1080</a></figcaption></figure><figure class="banner-item"><a href="output/social-banners-marketing/daily-07.png" target="_blank" rel="noopener"><img src="output/social-banners-marketing/daily-07.png" alt="Каждый день вместе" loading="lazy" width="1080" height="1080"></a><figcaption>2. Каждый день вместе<a href="output/social-banners-marketing/daily-07.png" download>Скачать PNG · 1080×1080</a></figcaption></figure><figure class="banner-item"><a href="output/social-banners-marketing/daily-08.png" target="_blank" rel="noopener"><img src="output/social-banners-marketing/daily-08.png" alt="История и пропущенные" loading="lazy" width="1080" height="1080"></a><figcaption>3. История и пропущенные<a href="output/social-banners-marketing/daily-08.png" download>Скачать PNG · 1080×1080</a></figcaption></figure><figure class="banner-item"><a href="output/social-banners-marketing/daily-09.png" target="_blank" rel="noopener"><img src="output/social-banners-marketing/daily-09.png" alt="Что будет завтра" loading="lazy" width="1080" height="1080"></a><figcaption>4. Что будет завтра<a href="output/social-banners-marketing/daily-09.png" download>Скачать PNG · 1080×1080</a></figcaption></figure><figure class="banner-item"><a href="output/social-banners-marketing/daily-10.png" target="_blank" rel="noopener"><img src="output/social-banners-marketing/daily-10.png" alt="Все три готовы" loading="lazy" width="1080" height="1080"></a><figcaption>5. Все три готовы<a href="output/social-banners-marketing/daily-10.png" download>Скачать PNG · 1080×1080</a></figcaption></figure></div></div></section>
+<section id="panel-description" role="tabpanel" aria-labelledby="tab-description" hidden><article class="description-sheet"><p class="description-lead">Флоу завершения урока должен вызывать гордость за сделанное, помогать осмыслить результат и мотивировать рисовать дальше.</p>
+<p>После рисования пользователь попадает на экран «Урок пройден». Слева расположены готовая иллюстрация и видео процесса. Справа — крупный счёт и дополнительные показатели. Цветовые акценты помогают быстро оценить результат: зелёный для успешного, оранжево-жёлтый для удовлетворительного, красный для неудачного.</p>
+<p>Под статистикой доступны два действия: «Повторить» для запуска новой попытки и улучшить результат и «Продолжить» для перехода к выбору следующего урока. Выглядывающий снизу веер карточек поддерживает любопытство и заранее показывает, что будет дальше. По нажатию «Продолжить» карточки плавно раскрываются в экран «Следующий урок»; кнопка назад возвращает к результату обратной анимацией. Закрытие обоих экранов ведёт на главную.</p>
+<p>Визуальный акцент на собственной работе поддерживает чувство достижения, понятная статистика даёт обратную связь, а плавный переход к новым иллюстрациям помогает сохранить желание продолжать. Целевые действия — поделиться результатом, повторить урок или начать следующий.</p>
+<hr>
+<p class="description-lead">Флоу ежедневных заданий должен вызывать любопытство, давать ощущение посильной задачи и мотивировать возвращаться к рисованию каждый день.</p>
+<p>Вход расположен в верхней части экрана «Курсы» — большая карточка «Уроки дня» со стопкой из трёх иллюстраций. Шевроны позволяют посмотреть подборку, а статусы показывают прогресс. По нажатию стопка плавно раскрывается в экран «Уроки дня», где можно выбрать и начать урок. Кнопка закрытия возвращает на главную обратной анимацией.</p>
+<p>Под сегодняшней подборкой находятся вкладки «Завтра», «История» и «Пропущенные»: они помогают увидеть будущий контент, вернуться к результатам или найти пропущенное. Если истории ещё нет, дружелюбная иллюстрация со спящим котиком делает пустое состояние спокойным и понятным.</p>
+<p>После выполнения всех трёх заданий подборка переключается на «Завтрашние уроки» с тэгами «Скоро». Таймер сообщает, когда появятся новые задания, а текст «Наши профессиональные художники ежедневно создают свежий контент» объясняет ценность возвращения.</p>
+<p>Три урока задают понятный объём на день, разные иллюстрации поддерживают интерес, а видимые статусы дают удовлетворение от продвижения. Целевые действия — начать урок, завершить ежедневную подборку и вернуться за новой на следующий день.</p>
+<hr>
+<p>На этапе исследования создан интерактивный HTML-прототип. В отличае от прототипа в Figma это даёт более реалистичный и позволяет быстро проверять поведение интерфейса: последовательность действий, обратную связь, анимации и разные результаты.</p></article></section>
 </main>
 <script>
 // Content and flow can be changed independently of the layout.
@@ -635,8 +669,8 @@ function card(item,next=false){const b=document.createElement('button');b.classN
 NEXT.forEach(l=>$('#next-grid').append(card(l,true)));
 [...$('#next-grid').children].forEach((item,i)=>{const preview=item.cloneNode(true);preview.style.setProperty('--stack-index',i);preview.tabIndex=-1;$('.result-next-preview').append(preview)});
 SCREENS.forEach(([id,title],i)=>$('#screen-select').add(new Option(`${i+1}. ${title}`,id)));
-function go(id,update=true){let i=SCREENS.findIndex(s=>s[0]===id);if(i<0)i=0;current=i;if(SCREENS[i][0]==='results'){$('#finished-art').src=ASSETS[selectedLesson.art];$('#finished-art').alt='Готовая иллюстрация: '+selectedLesson.title;}$('.course-chrome').hidden=SCREENS[i][0]!=='courses';document.querySelectorAll('.page').forEach(p=>p.hidden=p.id!==SCREENS[i][0]);$('#screen-select').value=SCREENS[i][0];$('#caption').textContent=`Экран ${i+1} из ${SCREENS.length} · ${SCREENS[i][1]}`;$('#back').disabled=i===0;$('#forward').disabled=i===SCREENS.length-1;refreshPrototypePanel();if(update&&location.hash.slice(1)!==SCREENS[i][0])location.hash=SCREENS[i][0]}
-$('#screen-select').onchange=e=>go(e.target.value);$('#back').onclick=()=>go(SCREENS[Math.max(0,current-1)][0]);$('#forward').onclick=()=>go(SCREENS[Math.min(SCREENS.length-1,current+1)][0]);$('#hints').onchange=e=>$('#viewport').classList.toggle('hints',e.target.checked);window.onhashchange=()=>go(location.hash.slice(1),false);
+function go(id,update=true){let i=SCREENS.findIndex(s=>s[0]===id);if(i<0)i=0;current=i;if(SCREENS[i][0]==='results'){$('#finished-art').src=ASSETS[selectedLesson.art];$('#finished-art').alt='Готовая иллюстрация: '+selectedLesson.title;}$('.course-chrome').hidden=SCREENS[i][0]!=='courses';document.querySelectorAll('.page').forEach(p=>p.hidden=p.id!==SCREENS[i][0]);$('#screen-select').value=SCREENS[i][0];$('#back').disabled=i===0;$('#forward').disabled=i===SCREENS.length-1;refreshPrototypePanel();if(update&&location.hash.slice(1)!==SCREENS[i][0])location.hash=SCREENS[i][0]}
+$('#screen-select').onchange=e=>go(e.target.value);$('#back').onclick=()=>go(SCREENS[Math.max(0,current-1)][0]);$('#forward').onclick=()=>go(SCREENS[Math.min(SCREENS.length-1,current+1)][0]);$('#hints').onchange=e=>$('#viewport').classList.toggle('hints',e.target.checked);window.onhashchange=()=>routeProject();
 let toastTimer;function toast(text){$('#toast').textContent=text;$('#toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').hidden=true,2500)}
 
 // The preview covers travel from the result stack into the real next-lesson row.
@@ -779,6 +813,25 @@ $('#prototype-history').onchange=e=>{prototypeHasHistory=e.target.checked;refres
 // Keyboard navigation for the prototype's state tabs.
 document.querySelectorAll('.prototype-state-tabs').forEach(group=>{const buttons=[...group.querySelectorAll('button')];buttons.forEach((button,index)=>{button.onkeydown=e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();e.stopPropagation();const next=e.key==='Home'?0:e.key==='End'?buttons.length-1:(index+(e.key==='ArrowRight'?1:buttons.length-1))%buttons.length;buttons[next].focus();buttons[next].click()}})});
 
+
+let activeBannerSeries='1';
+function selectBannerSeries(series){
+ activeBannerSeries=series;
+ document.querySelectorAll('[data-banner-series]').forEach(b=>{const active=b.dataset.bannerSeries===series;b.setAttribute('aria-selected',String(active));b.tabIndex=active?0:-1});
+ ['1','2'].forEach(id=>$('#banner-series-'+id).hidden=id!==series);
+ $('#banner-download').href=series==='2'?'output/artworkout-marketing-banners.zip':'output/artworkout-social-banners.zip';
+}
+function routeProject(){
+ const hash=location.hash.slice(1);
+ const section=hash==='description'?'description':hash.startsWith('banners')?'banners':'prototype';
+ document.querySelectorAll('[data-project-tab]').forEach(b=>{const active=b.dataset.projectTab===section;b.setAttribute('aria-selected',String(active));b.tabIndex=active?0:-1;$('#panel-'+b.dataset.projectTab).hidden=!active});
+ if(section==='banners')selectBannerSeries(hash==='banners-marketing'?'2':'1');
+ if(section==='prototype')go(hash==='prototype'||!hash?'courses':hash,false);
+}
+document.querySelectorAll('[data-project-tab]').forEach(b=>b.onclick=()=>{const section=b.dataset.projectTab;location.hash=section==='prototype'?SCREENS[current][0]:section==='banners'&&activeBannerSeries==='2'?'banners-marketing':section});
+document.querySelectorAll('[data-banner-series]').forEach(b=>b.onclick=()=>{selectBannerSeries(b.dataset.bannerSeries);location.hash=b.dataset.bannerSeries==='2'?'banners-marketing':'banners'});
+document.querySelectorAll('.presentation-nav,.series-tabs').forEach(group=>{const buttons=[...group.querySelectorAll('button')];buttons.forEach((b,i)=>b.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();e.stopPropagation();const next=e.key==='Home'?0:e.key==='End'?buttons.length-1:(i+(e.key==='ArrowRight'?1:buttons.length-1))%buttons.length;buttons[next].focus();buttons[next].click()}))});
+
 applyPrototypeHomeState('partial');applyPrototypeResultState('success');
-document.addEventListener('keydown',e=>{if(e.target.matches('input,select,textarea')||e.metaKey||e.ctrlKey||e.altKey)return;if(e.key==='ArrowRight')go(SCREENS[Math.min(SCREENS.length-1,current+1)][0]);if(e.key==='ArrowLeft')go(SCREENS[Math.max(0,current-1)][0]);if(e.key==='Escape'){if(dailyOpen&&current===0)setDailyOpen(false);else go('courses');}if(e.key.toLowerCase()==='h'){$('#hints').checked=!$('#hints').checked;$('#hints').dispatchEvent(new Event('change'))}});go(location.hash.slice(1)||'courses',false);
+document.addEventListener('keydown',e=>{if($('#panel-prototype').hidden||e.target.closest('[role=tablist]'))return;if(e.target.matches('input,select,textarea')||e.metaKey||e.ctrlKey||e.altKey)return;if(e.key==='ArrowRight')go(SCREENS[Math.min(SCREENS.length-1,current+1)][0]);if(e.key==='ArrowLeft')go(SCREENS[Math.max(0,current-1)][0]);if(e.key==='Escape'){if(dailyOpen&&current===0)setDailyOpen(false);else go('courses');}if(e.key.toLowerCase()==='h'){$('#hints').checked=!$('#hints').checked;$('#hints').dispatchEvent(new Event('change'))}});routeProject();
 </script></body></html>

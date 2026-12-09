@@ -1,0 +1,50 @@
+{
+  "tool": "built-in image_gen",
+  "base": "Use case: ads-marketing. Create one finished square 1:1 social banner for ArtWorkout, target 1080x1080. Reference images are STYLE REFERENCES of the existing project, not images to reproduce as screenshots. Match pale powder blue #cee2fb, white generously rounded cards, vivid lime green accent, black bold friendly rounded sans typography, delightful pastel hand-drawn flat illustrations with gentle outlines. Sophisticated clean playful educational app campaign, strong readable Russian typography, generous margins. No device frame, no browser UI, no watermark. Brand text ArtWorkout small at top. All requested copy must be verbatim Russian, clean accurate lettering. Create only a single complete banner, never a contact sheet.",
+  "references": [
+    "preview-daily-expanded.jpg",
+    "preview-results.jpg"
+  ],
+  "variants": [
+    {
+      "file": "lesson-01.png",
+      "prompt": "Celebration composition. Huge friendly illustrated pastel fox artist holding a completed butterfly drawing, lime checkmark and subtle stars. White result card. Headline «Урок пройден!» Subtitle «Каждый рисунок — шаг вперёд». Three compact feature pills «Оцени результат» «Повтори урок» «Поделись рисунком». Green CTA «Продолжить рисовать»."
+    },
+    {
+      "file": "lesson-02.png",
+      "prompt": "Editorial infographic composition, oversized headline left/top, expressive illustrated purple butterfly bottom left, white floating metric cards on blue. Headline «Твой прогресс в деталях». Subtitle «После каждого урока». Four cards «Точность» «Ровность линий» «С первой попытки» «Время». Bottom line «Посмотри результат и попробуй ещё раз». Green CTA «Повторить урок». Make metric cards show expressive simple graphic icons, no invented numeric claims."
+    },
+    {
+      "file": "lesson-03.png",
+      "prompt": "Shareable art composition. Main white tilted artwork card with adorable lavender owl wearing turquoise scarf, small surrounding confetti and share arrow graphic. Headline «Есть чем гордиться». Subtitle «Заверши урок и поделись своим рисунком». Secondary pills «Посмотри оценку» «Сохрани рисунок». Green CTA «Поделиться рисунком». Strong large owl illustration and roomy hierarchy."
+    },
+    {
+      "file": "lesson-04.png",
+      "prompt": "Journey composition with three large offset white rounded cards connected by subtle hand-drawn green path: finished pastel flower sketch, result checkmark, next purple butterfly illustration. Headline «Готово? Рисуем дальше!» Subtitle «Посмотри результат, повтори урок или выбери следующий рисунок». Three short labels «Заверши» «Оцени» «Продолжи». Green CTA «К следующему уроку»."
+    },
+    {
+      "file": "lesson-05.png",
+      "prompt": "Warm encouraging composition, friendly pastel mint dragon hugging a yellow star and holding a pencil, giant loosely drawn lime progress ring behind dragon. Headline «Попробуй ещё раз». Subtitle «Посмотри точность и ровность линий — и повтори урок». Small white card «Каждая попытка — новая практика». Two footer pills «Повторить урок» lime and «Продолжить» white. Keep project light powder blue background."
+    },
+    {
+      "file": "daily-01.png",
+      "prompt": "Hero card-stack composition. Three big overlapping white lesson cards display pastel winter snowglobe, lavender owl with teal scarf, coral ice skates, matching reference illustration style. Headline «Три повода порисовать». Small label «Daily Tasks». Subtitle «Выбери один из трёх уроков дня». Green CTA «Открыть уроки дня». Tiny status chips on cards «Выполнено» «В процессе» «Не начато»."
+    },
+    {
+      "file": "daily-02.png",
+      "prompt": "Playful three-step horizontal path composition, three white illustrated tiles with snowglobe, scarf owl, winter skates, clear bold green check on first. Headline «Творчество каждый день». Label «Daily Tasks». Subtitle «Три урока. Три маленьких шага к новым рисункам». Footer three clean chips «Выбирай» «Рисуй» «Отмечай прогресс». Green CTA «Начать сегодня»."
+    },
+    {
+      "file": "daily-03.png",
+      "prompt": "Organized collection composition, large fanned archive of white illustration cards with mint dragon, flower bouquet, coral camera, lavender butterfly. Headline «Вернись к любимым урокам». Label «Daily Tasks». Subtitle «История и пропущенные — всегда под рукой». Two prominent rounded tabs «История» «Пропущенные». Green CTA «Продолжить рисовать». Keep illustrative, no phone or tablet."
+    },
+    {
+      "file": "daily-04.png",
+      "prompt": "Tomorrow preview composition, charming lavender owl in teal scarf pointing with pencil at three floating lesson cards, pastel snowglobe and skates and flowers. Headline «Что рисуем завтра?» Label «Daily Tasks». Subtitle «Загляни в будущие уроки и выбери любимые сюжеты». White pill «Сегодня • Завтра • История». Green CTA «Посмотреть уроки». Calm powder blue, white rounded card motif."
+    },
+    {
+      "file": "daily-05.png",
+      "prompt": "Completed day celebration, three large white overlapping illustration cards of winter snowglobe, owl, skates each with green check, small pastel stars. Headline «Все три — готово!» Label «Daily Tasks». Subtitle «Уроки дня завершены. Завтра — новые сюжеты». White info pill «Следи за статусами и своей историей». Green CTA «Заглянуть в завтра». Focus three illustrations and happy sense of completion."
+    }
+  ]
+}

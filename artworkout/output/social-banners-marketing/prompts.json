@@ -1,0 +1,62 @@
+{
+  "tool": "built-in image_gen",
+  "base": "Use case: ads-marketing. One finished square social media banner 1:1, target 1080x1080, for ArtWorkout. The four input images are character identity and marketing art style references. Faithfully preserve existing characters, do NOT redesign them: main blond young male artist with huge yellow upward swept crescent quiff, tilted black beret, pale angular face with pointed nose, giant round black/white eyes, peach rosy freckled cheeks, brown buttoned artist jacket, slim blue trousers, black shoes; orange-haired young woman in lavender dress, purple ankle warmers, red shoes; older artist with enormous white beard, black beret, royal blue tunic. Match clean 2D flat cartoon, confident thick dark outlines, simple shapes and colors, subtle blush only, NO 3D, no furry animals, no glossy kawaii repainting. Use original character proportions and facial identity, adapting poses naturally. Match existing project pale powder blue, white rounded cards, black rounded bold sans typography, bright lime CTA; can mix reference marketing pink/mint/lavender landscapes. ArtWorkout brand small at top. Large impeccably readable Russian headline, concise accurate Russian copy, generous safe margins. No screenshot or device frames. Only one banner, not a collage of multiple finished banners. Use only requested text. Reference image 4 supplies the ensemble identities; refs 1-3 close-up detail of main hero.",
+  "references": [
+    "/Users/m_nikipelov/Desktop/Снимок экрана 2026-12-09 в 18.51.53.png",
+    "/Users/m_nikipelov/Desktop/Снимок экрана 2026-12-09 в 18.51.35.png",
+    "/Users/m_nikipelov/Desktop/Снимок экрана 2026-12-09 в 18.51.16.png",
+    "/Users/m_nikipelov/Downloads/Снимок экрана 2026—12—09 в 18.52.23.png"
+  ],
+  "variants": [
+    {
+      "file": "lesson-06.png",
+      "name": "Урок пройден",
+      "prompt": "Celebration hero composition: main blond artist grins and raises a finished drawing of a sun beside easel, other hand holds palette. Big lime check and floating white feature cards. Text verbatim: headline «Урок пройден!» subtitle «Посмотри результат и сохрани свой рисунок». Three pills «Точность» «Ровность линий» «Время». Lime CTA «Продолжить». Powder blue background, dynamic asymmetrical composition."
+    },
+    {
+      "file": "lesson-07.png",
+      "name": "Прогресс в деталях",
+      "prompt": "Teaching scene: older white-bearded master points his brush at a large white rounded results board, blond artist proudly looks on at lower left. Headline «Посмотри, как получилось». Subtitle «Результат урока — в деталях». Four big icon cards «Точность» «Ровность линий» «С первой попытки» «Время». Lime CTA «Повторить урок». No invented numeric scores. Pale blue and lavender, strong editorial grid."
+    },
+    {
+      "file": "lesson-08.png",
+      "name": "Поделись рисунком",
+      "prompt": "Affectionate campaign composition based on pink hearts reference. Main blond artist has exact shy heart expression from reference 2, holds his white drawing card with simple colorful flower toward viewer. Orange-haired girl happily gestures beside him. Headline «Есть чем поделиться». Subtitle «Заверши урок, сохрани рисунок и покажи друзьям». Lime CTA «Поделиться рисунком». Pink field with outlined hearts, white rounded text area, restrained lime details, recognizable original cast."
+    },
+    {
+      "file": "lesson-09.png",
+      "name": "Попробуй ещё раз",
+      "prompt": "Encouraging drawing studio scene: orange-haired girl in lavender dress stands at an easel with butterfly sketch, blond artist beside her giving supportive thumbs up. White rounded overlay card with two icon labels «Точность» «Ровность линий». Headline «Ещё одна попытка?» Subtitle «Посмотри результат и повтори урок». Large lime CTA «Попробовать снова». Soft mint backdrop, black clean outlines identical to reference cast."
+    },
+    {
+      "file": "lesson-10.png",
+      "name": "Следующий рисунок",
+      "prompt": "Adventure landscape composition inspired by reference 4: all three exact reference human characters walk along a gentle curving path past three white cards: finished sun drawing, large check, next flower drawing. Simplified sky blue, lavender clouds, green hill, orange arch, keep text clear. Headline «Готово! Что рисуем дальше?» Subtitle «Оцени результат, повтори урок или выбери следующий». Lime CTA «К следующему уроку». Ensemble joyful, original proportions."
+    },
+    {
+      "file": "daily-06.png",
+      "name": "Три урока дня",
+      "prompt": "Main blond reference artist large left holding a paintbrush and presenting three fanned white rounded cards with simple snowglobe, scarf owl, ice skates drawings. Pale blue background. Headline «Три урока на сегодня». Label «Daily Tasks». Subtitle «Выбирай сюжет и начинай рисовать». Three card status labels «Выполнено» «В процессе» «Не начато». Lime CTA «Открыть уроки дня». Character is main visual hero, drawings secondary."
+    },
+    {
+      "file": "daily-07.png",
+      "name": "Каждый день вместе",
+      "prompt": "Three characters, three daily tasks: orange-haired girl, blond artist, white-bearded master each holding a white square illustration card (flower, butterfly, sun), standing as ensemble below headline. Match flat reference 4 exact characters. Headline «Рисуем каждый день». Label «Daily Tasks». Subtitle «Три новых повода взяться за карандаш». Bottom white strip «Выбирай • Рисуй • Следи за прогрессом». Lime CTA «Начать сегодня». Blue sky, minimal pastel clouds and green hill."
+    },
+    {
+      "file": "daily-08.png",
+      "name": "История и пропущенные",
+      "prompt": "Library composition with reference older bearded artist cheerfully opening oversized white album of daily drawing cards, blond artist peeks from side. Two prominent tabs «История» «Пропущенные». Headline «Твои уроки — под рукой». Label «Daily Tasks». Subtitle «Вернись к прошлым рисункам и продолжи пропущенные». Lime CTA «Выбрать урок». Powder blue, white rounded album cards, lavender and lime accents. Original thick-outline human characters."
+    },
+    {
+      "file": "daily-09.png",
+      "name": "Что будет завтра",
+      "prompt": "Playful preview composition: orange-haired girl with original lavender outfit draws aside a lavender curtain revealing three white lesson cards with flower, sun, butterfly. Main blond artist holding pencil looks excited beside cards. Headline «А что рисуем завтра?» Label «Daily Tasks». Subtitle «Загляни в будущие уроки и найди любимый сюжет». White pill «Сегодня • Завтра • История». Lime CTA «Посмотреть уроки». Soft blue and lavender, strong character focus."
+    },
+    {
+      "file": "daily-10.png",
+      "name": "Все три готовы",
+      "prompt": "Completion party ensemble in reference 4 bright whimsical landscape, original blond artist, orange-haired girl and bearded master celebrating around three white lesson cards each marked lime check. Headline «Три из трёх. Отличный день!» Label «Daily Tasks». Subtitle «Уроки завершены — завтра будут новые сюжеты». Small white pill «Прогресс сохраняется в истории». Lime CTA «Посмотреть историю». Big clear headline at top, characters center, CTA bottom, flat 2D reference style."
+    }
+  ]
+}

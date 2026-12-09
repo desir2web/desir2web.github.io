@@ -1,0 +1,20 @@
+Built-in image_gen used.
+
+daily-snowglobe — Снежный шар
+daily-owl — Совёнок в шарфе
+daily-skates — Зимние коньки
+archive-teapot — Чайник с цветами
+archive-whale — Космический кит
+archive-bunny — Кролик с морковкой
+archive-lighthouse — Маяк у моря
+archive-mushrooms — Лесные грибы
+archive-lemon — Ветка лимона
+archive-turtle — Морская черепаха
+archive-balloon — Воздушный шар
+archive-penguin — Пингвин на льдине
+missed-dragon — Маленький дракон
+missed-bouquet — Букет ромашек
+missed-camera — Розовый фотоаппарат
+missed-cupcake — Вишнёвый капкейк
+
+Common style: square illustration-story drawing lesson artwork; hand-drawn flat vector-like illustration, rounded simple organic shapes, pastel lavender shadows, cream, coral and turquoise accents; centered isolated subject occupying about 78% on pure white background; no text, numbers, badges, borders, UI or watermark.

@@ -1,0 +1,784 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ArtWorkout — живой прототип</title>
+<style>
+:root{--blue:#cee2fb;--green:#56ed22;--ink:#111;--card-radius:13px;--font:ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;min-width:1280px;background:#e9e9ed;color:var(--ink);font-family:var(--font)}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,select:focus-visible{outline:3px solid #087fff;outline-offset:3px}
+button:active{filter:brightness(.94)}
+.workspace{width:1244px;margin:28px auto}
+.toolbar{display:flex;align-items:center;gap:10px;margin:0 12px 18px;font:14px system-ui}
+.brand{font-size:18px;font-weight:700;margin-right:auto}
+.meta,.footer{color:#73737e;font:12px system-ui}
+.control,select{border:1px solid #ceced5;border-radius:9px;background:white;padding:9px 12px}
+.control:disabled{opacity:.4}
+.toolbar label{display:flex;align-items:center;gap:6px}
+.ipad{position:relative;width:1244px;height:884px;padding:32px;border-radius:49px;background:linear-gradient(130deg,#36363b,#101013 45%,#28282d);box-shadow:0 22px 50px #17172430,inset 0 0 0 2px #66666b,inset 0 0 0 5px #202024}
+.camera{position:absolute;left:12px;top:435px;width:8px;height:8px;border:2px solid #303542;background:#08090d;border-radius:50%}
+.viewport{width:1180px;height:820px;position:relative;overflow:hidden;border-radius:18px;background:var(--blue)}
+.page{position:absolute;inset:0;background:var(--blue);overflow:hidden}
+.page[hidden]{display:none}
+.footer{display:flex;justify-content:space-between;margin:18px 12px}
+.circle{border:0;border-radius:50%;background:white;box-shadow:0 3px 5px #0002;display:grid;place-items:center}
+.close{position:absolute;right:40px;top:40px;width:45px;height:45px;font:46px/1 Arial;font-weight:200}
+.green{background:var(--green);border:0;border-radius:40px;box-shadow:0 4px 7px #0002;font-size:24px;font-weight:750;padding:15px 30px}
+.title{font-weight:800;letter-spacing:.1px}
+.sidebar{position:absolute;left:16px;top:25px;bottom:30px;display:flex;flex-direction:column;gap:16px}
+.sidebar button{width:50px;height:50px;font-size:25px}
+.sidebar .active{background:transparent;border:3px solid white;box-shadow:none}
+.sidebar .settings{margin-top:auto}
+.courses-heading{position:absolute;left:86px;top:28px;margin:0;font-size:30px}
+.status{position:absolute;right:27px;top:27px;display:flex;gap:16px;align-items:center}
+.pill{border:0;background:white;border-radius:28px;padding:10px 15px;box-shadow:0 3px 5px #0002;font-size:19px;font-weight:800}
+.course-grid{position:absolute;left:86px;top:91px;width:1064px;display:grid;grid-template-columns:repeat(4,236px);gap:18px 40px}
+.course{border:0;background:none;padding:0;text-align:center;font-weight:750;font-size:20px;align-self:start}
+.course img{display:block;width:236px;height:236px;object-fit:cover;border-radius:13px;box-shadow:7px 7px #ffffff55}
+.course p{margin:12px 0 0;line-height:24px;min-height:48px}
+.daily{grid-column:span 2;position:relative;width:512px;height:236px;border:0;border-radius:13px;background:white;box-shadow:7px 6px #ffffff88;padding:0;text-align:left}
+.daily img{position:absolute;left:12px;top:31px;width:220px;height:168px;object-fit:contain}
+.daily .eyebrow{position:absolute;left:256px;top:13px;font-size:20px;line-height:24px}
+.daily h2{position:absolute;left:256px;top:92px;font-size:30px;line-height:36px;margin:0;width:230px}
+.badge{position:absolute;right:12px;bottom:12px;border-radius:20px;padding:3px 8px;background:#ffe4ca;color:#66503d;font-size:16px;font-weight:750}
+.daily .badge{right:auto;left:180px}
+.timer{position:absolute;left:256px;bottom:13px;font-size:13px;font-weight:750;border:2px solid #ff3035;border-radius:20px;background:white;padding:3px 6px}
+.record{position:absolute;right:16px;bottom:16px;width:23px;height:23px;border:2px solid #ff8185;border-radius:50%;background:#ff343b}
+.upcoming-title{margin:158px 0 6px;text-align:center;font-size:30px}
+.subtitle{text-align:center;font:18px system-ui;margin:8px 0}
+.lesson-grid{position:absolute;left:58px;top:274px;display:grid;grid-template-columns:repeat(4,236px);gap:40px}
+.lesson-card{position:relative;border:0;padding:0;background:transparent;text-align:center;font-size:20px;font-weight:750;width:236px}
+.art-box{position:relative;height:236px;background:white;border-radius:13px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.art-box img{width:218px;height:184px;object-fit:contain}
+.lesson-card p{margin:12px -8px 0;white-space:nowrap}
+.soon{position:absolute;left:12px;bottom:12px;background:#83d6ff;color:#126394;border-radius:8px;padding:4px 8px;font-size:21px;font-weight:750}
+.score-mini{position:absolute;left:12px;top:12px;background:#83ff6c;color:#47813c;padding:4px 7px;border-radius:9px;font-size:16px}
+.notification{position:absolute;top:596px;left:339px;width:502px;padding:21px 24px;border:0;border-radius:40px;background:#ffffff66;font:18px system-ui}
+.next-title{text-align:center;margin:48px 0;font-size:40px}
+.next-grid{left:196px;grid-template-columns:repeat(3,236px)}
+.next-grid .score-mini{background:#e4e7f2;color:#8b8aa4}
+.next-grid .art-box img{width:226px;height:189px}
+.next-grid .lesson-card:last-child .art-box{background:#060b08}
+.next-grid .lesson-card:last-child .badge{background:#ff9a07;color:#502100}
+.results-title{text-align:center;margin:40px 0 22px;font-size:40px}
+.continue{position:absolute;right:40px;top:48px}
+.total{display:flex;align-items:center;justify-content:space-between;background:white;border:3px solid var(--green);border-radius:18px;width:412px;height:56px;margin:auto;padding:0 15px;font-size:24px}
+.total strong{font-weight:750}
+.points{color:#49df39}
+.stats{display:flex;gap:16px;justify-content:center;margin-top:16px;font:18px system-ui}
+.stat{display:flex;gap:24px;background:white;border-radius:9px;padding:9px}
+.share-art{position:absolute;left:448px;top:267px;width:284px;height:505px;border-radius:18px;box-shadow:0 10px 25px #0002}
+.share-note{position:absolute;left:917px;top:485px;width:180px;font:italic 30px cursive;transform:rotate(12deg)}
+.share-button{position:absolute;right:40px;bottom:48px;width:72px;height:72px;font-size:40px;padding:0}
+.drawing-page{background:white}
+.drawing-art{position:absolute;left:210px;top:125px;width:760px;height:565px;object-fit:contain;pointer-events:none}
+.tools{position:absolute;top:0;bottom:0;left:0;width:49px;background:#e2e7ea;display:flex;align-items:center;flex-direction:column;gap:8px;padding-top:17px}
+.tool{width:37px;height:37px;border:1px solid #d1d6da;border-radius:9px;background:#f5f8f9;font-size:26px}
+.tools .spacer{height:83px}
+.color{width:34px;height:34px;border:2px solid #c5b9ac;border-radius:50%;background:#f1ceb6}
+.size{writing-mode:vertical-lr;width:24px;height:140px;accent-color:#9298aa}
+.brushes{position:absolute;left:52px;top:370px;display:grid;gap:6px;padding:4px;background:#e2e7ea;border-radius:12px}
+.brushes button{font-size:25px;border:0;border-radius:8px;background:transparent;width:36px;height:36px}
+.brushes button.selected{background:#36374a;color:white}
+.layers{position:absolute;right:0;top:0;bottom:0;width:96px;padding:9px 2px;background:#e1e9f1;overflow:auto;scrollbar-width:none}
+.layers header{position:sticky;top:0;z-index:2}
+.layers header button{width:88px;height:37px;font:32px Arial;border:0;border-radius:15px;background:white;box-shadow:0 3px 6px #0002;margin-bottom:5px}
+.layer{position:relative;width:92px;height:69px;border:2px solid transparent;background:white;border-radius:5px;margin-bottom:1px;overflow:hidden}
+.layer.selected{border-color:#0087ff}
+.layer img{width:80px;height:60px;object-fit:contain;opacity:.8}
+.layer .eye{position:absolute;left:5px;top:5px;border:0;border-radius:3px;background:#8f96bd;color:white;font-size:12px;padding:1px 3px}
+.finish{position:absolute;right:115px;top:26px;width:74px;height:74px;background:var(--green);border:0;clip-path:polygon(50% 0,86% 14%,100% 50%,86% 86%,50% 100%,14% 86%,0 50%,14% 14%);font-size:35px}
+.ink{position:absolute;left:96px;top:0;width:988px;height:820px;touch-action:none;cursor:crosshair}
+.selected{outline-color:#0087ff}
+.hints [data-go],.hints [data-action]{outline:2px dashed #087fff;outline-offset:2px}
+.toast{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);background:#24242ded;color:white;padding:12px 20px;border-radius:12px;font:16px system-ui;z-index:20}
+.toast[hidden]{display:none}
+
+
+/* Original screenshot icons; buttons retain their editable actions and labels. */
+.sidebar .nav-image{position:relative;border:0;padding:0;border-radius:50%;background:none;box-shadow:0 3px 5px #0002;flex-shrink:0}
+.sidebar .nav-image.active{border:0;background:none;box-shadow:none}
+.nav-image img{display:block;width:50px;height:50px;border-radius:50%}
+.has-notification::after{content:"";position:absolute;right:0;top:0;width:12px;height:12px;border-radius:50%;background:#ff292e}
+.status{right:27px;top:27px;gap:0;height:46px}
+.status-image{padding:0;border:0;background:none;display:block;box-shadow:0 3px 5px #0002}
+.status-image img{display:block;width:100%;height:100%}
+.status-image.energy{width:115px;height:40px;border-radius:24px;margin-right:15px}
+.status-image.pro{width:102px;height:40px;border-radius:24px;margin-right:13px}
+.status-image.robot{width:46px;height:46px;border-radius:50%}
+.status-image img{border-radius:inherit}
+/* Two translucent sheets behind each course cover, rather than a drop shadow. */
+.course-art{display:block;position:relative;width:236px;height:236px;isolation:isolate}
+.course-art::before,.course-art::after,.daily::before,.daily::after{content:"";position:absolute;inset:0;border-radius:var(--card-radius);pointer-events:none;z-index:-1}
+.course-art::before{background:#ffffff4d;transform:translate(1px,1px) rotate(-5deg)}
+.course-art::after{background:#ffffff66;transform:translate(1px,3px) rotate(6deg)}
+.course img{position:relative;box-shadow:none}
+.daily{isolation:isolate;box-shadow:none}
+.daily::before{background:#ffffff55;transform:translate(0,5px) scale(.97,1)}
+.daily::after{background:#ffffff77;transform:translate(0,10px) scale(.94,1)}
+
+/* Drawing controls and layer previews cropped individually from screen 03. */
+.tools{display:block;padding:0;width:49px;background:#e2e7ea}
+.drawing-control{position:absolute;left:6px;width:36px;border:0;padding:0;background:none;border-radius:8px}
+.drawing-control img,.drawing-color img,.drawing-size img,.brushes img,.finish img,.layers header img,.collapse-layers img{display:block;width:100%;height:100%;pointer-events:none}
+.drawing-control.is-active{outline:2px solid #0087ff}
+.drawing-color{position:absolute;left:6px;top:284px;width:36px;height:49px}
+.drawing-color input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.drawing-size{position:absolute;left:6px;top:343px;width:36px;height:141px}
+.drawing-size input{position:absolute;inset:0;margin:0;width:100%;height:100%;opacity:0;writing-mode:vertical-lr;direction:rtl;cursor:ns-resize}
+.brushes{left:52px;top:370px;width:42px;padding:3px;gap:4px;background:#e2e7ea;border-radius:12px}
+.brushes[hidden]{display:none}
+.brushes button{display:block;padding:0;width:36px;height:36px;border-radius:8px}
+.brushes button.selected{background:none;outline:2px solid #0087ff;outline-offset:-2px}
+.finish{right:108px;top:16px;width:92px;height:94px;clip-path:none;background:none;padding:0}
+.layers{width:96px;padding:9px 2px 0;background:#dce6f0}
+.layers header{top:-9px;background:#dce6f0}
+.layers header button{width:92px;height:38px;padding:0;border:0;box-shadow:none;background:none;border-radius:0;margin:0 0 3px}
+.layer{height:69px;margin-bottom:1px;border:2px solid white;border-radius:5px}
+.layer img{display:block;width:92px;height:69px;max-width:none;object-fit:fill;opacity:1;margin:-2px}
+.layer .eye{left:5px;top:5px;width:20px;height:20px;border:0;padding:0;background:transparent}
+.collapse-layers{position:absolute;right:96px;bottom:19px;width:34px;height:69px;border:0;padding:0;background:none}
+.layers-collapsed .layers{display:none}
+.layers-collapsed .collapse-layers{right:0;transform:scaleX(-1)}
+.canvas-only .tools,.canvas-only .brushes,.canvas-only .layers,.canvas-only .collapse-layers{visibility:hidden}
+.canvas-only .tools .drawing-control[data-action="fullscreen"]{visibility:visible}
+
+/* Original completion and next-lesson details; labels and numbers stay editable. */
+#results,#next{background:rgb(207,227,252)}
+.results-title{display:flex;align-items:center;justify-content:center;gap:14px;height:44px;margin:50px 0 26px;line-height:44px}
+.complete-icon{display:block;width:43px;height:44px;object-fit:contain}
+.share-note{left:906px;top:480px;width:169px;height:290px;transform:none;object-fit:contain}
+.share-button{background:none;box-shadow:0 4px 7px #0002;border-radius:50%;overflow:hidden}
+.share-button img{display:block;width:72px;height:72px}
+#next .close{padding:0;overflow:hidden}
+#next .close img{display:block;width:45px;height:45px}
+.next-grid .score-mini{display:flex;align-items:center;gap:1px;padding:4px 6px;height:26px;min-width:36px;background:#e2e5f1}
+.next-grid .score-mini .badge-stars{display:block;width:13px;height:17px;object-fit:contain}
+/* Cover remnants of original badges inside the cropped illustrations. */
+.next-grid .art-box::after{content:"";position:absolute;left:4px;top:24px;width:44px;height:24px;background:white;pointer-events:none}
+.next-grid .lesson-card:last-child .art-box::after{background:#060b08}
+.next-grid .score-mini{z-index:1}
+
+/* Daily lessons: a single set of cards animates between stack and spread. */
+.daily{transition:opacity .3s}
+.daily-summary{position:absolute;left:255px;right:18px;top:22px}
+.daily-kicker{font-size:17px;color:#626d7b}
+.daily .daily-summary h2{position:static;width:auto;font-size:25px;line-height:29px;margin:12px 0}
+.daily-state{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:700;border-radius:20px;padding:5px 9px;white-space:nowrap}
+.daily-state.done{background:#e0f7d9;color:#39832c}
+.daily-state.progress{background:#fff0d3;color:#97631a}
+.daily-state.fresh{background:#e9eef6;color:#677689}
+.daily-navigation{position:absolute;left:255px;bottom:38px;display:flex;align-items:center;gap:14px;font-size:14px;color:#677689}
+.daily-navigation button{border:0;width:34px;height:34px;border-radius:50%;background:#edf4fc;font:30px/1 system-ui;color:#1c2530}
+.daily-reset{position:absolute;left:255px;bottom:13px;font:12px system-ui;color:#7a8491}
+.daily-card{position:absolute;left:110px;top:111px;width:190px;height:194px;padding:10px 12px;border:0;border-radius:14px;background:white;text-align:left;box-shadow:0 3px 14px #33557718;transform-origin:50% 85%;transition:left .55s cubic-bezier(.22,.8,.22,1),top .55s cubic-bezier(.22,.8,.22,1),width .55s,height .55s,transform .55s cubic-bezier(.22,.8,.22,1),box-shadow .55s;z-index:calc(6 - var(--slot));transform:translate(calc(var(--slot)*10px),calc(var(--slot)*5px)) rotate(calc(var(--slot)*5deg));overflow:hidden}
+.daily-card img{display:block;width:100%;height:117px;object-fit:contain;transition:height .55s}
+.daily-card-title{display:block;font-weight:750;font-size:15px;line-height:20px;margin:4px 0 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:font-size .55s}
+.daily-card .daily-state{font-size:11px;padding:3px 7px}
+.daily-card .card-number{position:absolute;right:12px;top:10px;color:#96a0ac;font-size:11px}
+.daily-card.departing{transform:translate(205px,-12px) rotate(16deg);transition:transform .22s ease-in;z-index:9}
+.daily-expanded-controls{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .25s,visibility .55s;pointer-events:none}
+.daily-close{position:absolute;top:112px;right:40px;width:45px;height:45px;border:0;padding:0;overflow:hidden;pointer-events:auto}
+.daily-close img{display:block;width:45px;height:45px}
+.daily-date{position:absolute;left:86px;top:78px;margin:0;color:#60738b;font-size:15px}
+.daily-tabs{position:absolute;top:437px;left:86px;display:flex;gap:8px;pointer-events:auto}
+.daily-tabs button{border:0;border-radius:28px;background:#b5dcfc;font-size:16px;font-weight:750;padding:12px 18px;line-height:20px;transition:background .18s}
+.daily-tabs button[aria-selected="true"]{background:white}
+#daily-tab-panel{position:absolute;left:86px;right:40px;top:505px;bottom:24px;overflow:auto;pointer-events:auto;scrollbar-width:thin}
+.daily-history-heading{font-size:16px;color:#65788e;margin:0 0 15px;font-weight:500}
+.daily-history-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.history-card{border:0;border-radius:14px;background:#ffffffb8;padding:12px;text-align:left;position:relative}
+.history-card img{display:block;width:100%;height:110px;object-fit:contain}
+.history-card strong{display:block;font-size:15px;margin-top:8px}
+.history-card small{display:block;color:#718196;font-size:12px;margin-top:4px}
+.history-card .daily-state{font-size:11px;margin-top:8px}
+.daily-open .course-grid>.course,.daily-open .daily{opacity:0;pointer-events:none}
+.course-grid>.course{transition:opacity .25s}
+.daily-open .daily-card{left:calc(86px + var(--index)*334px);top:117px;width:310px;height:285px;transform:rotate(0);box-shadow:0 4px 0 #ffffff66;padding:14px 18px;z-index:7}
+.daily-open .daily-card img{height:191px}
+.daily-open .daily-card-title{font-size:20px;line-height:26px;margin:7px 0}
+.daily-open .daily-card .daily-state{font-size:13px;padding:5px 9px}
+.daily-open .daily-expanded-controls{opacity:1;visibility:visible;transition:opacity .3s .2s,visibility 0s}
+@media(prefers-reduced-motion:reduce){.daily-card,.daily-card img,.daily-expanded-controls{transition-duration:.01ms!important;transition-delay:0s!important}}
+
+/* Daily refinements: clean container, original timer, number tags and page scrolling. */
+#daily-shell::before,#daily-shell::after{display:none}
+.daily-summary{left:278px}
+.daily .daily-summary h2{font-size:24px;line-height:29px}
+.daily-navigation{left:278px;bottom:18px;gap:10px}
+.daily-reset{left:auto;right:18px;bottom:23px;width:66px;height:24px}
+.daily .daily-reset img{position:static;display:block;width:66px;height:24px;object-fit:contain}
+.daily-card .card-number{top:10px;right:12px;border-radius:20px;background:#ffe4ca;color:#66503d;padding:3px 8px;font-size:14px;font-weight:750}
+.daily-open .daily-card{box-shadow:none}
+.daily-open .daily-card .card-number{font-size:16px}
+.daily-tabs button{display:flex;align-items:center;gap:9px}
+.tab-count{display:inline-flex;align-items:center;justify-content:center;min-width:27px;padding:2px 8px;border-radius:12px;background:#ffffff70;font-size:14px;line-height:20px}
+.daily-tabs button[aria-selected="true"] .tab-count{background:#e6eff9}
+.history-card{background:#fff}
+#daily-tab-panel{right:auto;width:978px;bottom:auto;overflow:visible;padding-bottom:30px}
+.daily-history-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.history-card img{height:150px}
+#courses.daily-open{overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:#aac4e0 transparent}
+
+/* Compact navigation and all three daily statuses. */
+.daily-status-dots{display:flex;align-items:center;gap:9px;margin-top:14px}
+.status-dot{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;transition:box-shadow .2s}
+.status-dot.done{background:#e0f7d9;color:#39832c}
+.status-dot.progress{background:#fff0d3;color:#97631a}
+.status-dot.fresh{background:#e9eef6;color:#677689}
+.status-dot.current{box-shadow:0 0 0 2px white,0 0 0 3px currentColor}
+.status-dot svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.daily-navigation{left:auto;right:18px;bottom:18px;gap:10px}
+.daily-navigation button{display:grid;place-items:center;padding:7px}
+.daily-navigation svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.daily-reset{left:278px;right:auto;bottom:23px}
+.history-card .daily-state{position:absolute;top:12px;left:12px;margin:0;z-index:1}
+
+.daily-kicker-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.daily-kicker{white-space:nowrap}
+.daily-status-dots{gap:5px;margin:0}
+.status-dot{width:22px;height:22px;box-shadow:none;border:0}
+.status-dot.current{box-shadow:none}
+.status-dot svg{width:15px;height:15px}
+
+/* Expanded lesson covers match the original 236 × 236 lesson cards. */
+.daily-open .daily-card{left:calc(86px + var(--index)*371px);width:236px;height:296px;padding:0;background:transparent;border-radius:0;overflow:visible;box-shadow:none}
+.daily-open .daily-card img{display:block;width:236px;height:236px;padding:18px 9px;background:white;border-radius:13px;object-fit:contain}
+.daily-open .daily-card-title{font-size:20px;line-height:24px;text-align:center;white-space:normal;overflow:visible;margin:12px -8px 0;min-height:48px}
+.daily-open .daily-card .daily-state{position:absolute;top:12px;left:12px;margin:0;font-size:13px;padding:5px 9px;z-index:1}
+.daily-open .daily-card .card-number{top:200px;right:12px;font-size:16px;z-index:1}
+.daily-history-grid{grid-template-columns:repeat(3,236px);justify-content:space-between;column-gap:0;row-gap:24px}
+.history-card{width:236px;padding:0;background:transparent;border-radius:0}
+.history-card img{display:block;width:236px;height:236px;padding:18px 9px;background:white;border-radius:13px;object-fit:contain}
+.history-card strong{font-size:20px;line-height:24px;text-align:center;margin:12px -8px 0}
+.history-card small{text-align:center;margin-top:6px}
+.history-card .daily-state{top:12px;left:12px}
+
+/* Shared lesson spacing, rectangular tags and compact square daily covers. */
+.daily-open .daily-card{left:calc(86px + var(--index)*276px)}
+#daily-tab-panel{width:788px}
+.daily-history-grid{justify-content:start;column-gap:40px}
+.daily-card{width:190px;height:190px;padding:0}
+.daily-card img{width:190px;height:190px;padding:12px;object-fit:contain}
+#courses:not(.daily-open) .daily-card{left:86px;top:91px;width:236px;height:236px;border-radius:13px}
+#courses:not(.daily-open) .daily-card>img{width:236px;height:236px}
+#courses:not(.daily-open) .daily-summary{left:300px}
+#courses:not(.daily-open) .daily-reset{left:300px}
+#courses:not(.daily-open) .daily-card-title{display:none}
+#courses:not(.daily-open) .daily-card .daily-state{position:absolute;left:10px;top:10px;z-index:1}
+.daily-card .card-number{top:auto;bottom:10px;right:10px;z-index:1}
+.daily-open .daily-card .card-number{top:200px;bottom:auto;right:12px}
+.badge,.score-mini,.soon,.daily-state,.daily-card .card-number,.tab-count{border-radius:8px}
+.history-card .lesson-number{top:200px;bottom:auto;right:12px;z-index:1}
+.history-card[data-art="pumpkin"] img,.lesson-card[data-art="pumpkin"] .art-box,.daily-card[data-art="pumpkin"] img{background:#060b08}
+.history-card[data-art="pumpkin"] .lesson-number,.lesson-card[data-art="pumpkin"] .badge{background:#ff9a07;color:#502100}
+
+.history-card:is([data-art="butterfly"],[data-art="crocus"],[data-art="pumpkin"])::after{content:"";position:absolute;left:9px;top:18px;width:44px;height:24px;background:white;pointer-events:none}
+.history-card[data-art="pumpkin"]::after{background:#060b08}
+
+/* Number pills remain fully rounded; other tags retain 8px corners. */
+.badge,.daily-card .card-number{border-radius:999px}
+/* Chrome lives outside #courses, so all content scrolls underneath it. */
+.course-chrome{position:absolute;inset:0;z-index:12;pointer-events:none}
+.course-chrome[hidden]{display:none}
+.course-chrome::before{content:"";position:absolute;left:0;right:0;top:0;height:91px;background:var(--blue)}
+.course-chrome::after{content:"";position:absolute;left:0;top:0;bottom:0;width:78px;background:var(--blue);z-index:-1}
+.course-chrome .sidebar,.course-chrome .status,.course-chrome .courses-heading{pointer-events:auto}
+.course-chrome .sidebar{z-index:1}
+
+/* Larger lesson title is centered in the space between header and controls. */
+.daily-summary{top:22px;bottom:22px}
+.daily .daily-summary h2{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);margin:0;font-size:30px;line-height:35px;width:auto}
+.status-image.energy{position:relative}
+.energy-active{position:absolute;left:12px;top:8px;width:40px;height:24px;background:white;display:flex;align-items:center;gap:5px;color:#f24b43;font-size:18px;font-weight:750;line-height:24px}
+.status-image.energy .energy-active img{display:block;width:18px;height:22px;border-radius:0}
+.daily-history-heading{margin-bottom:20px}
+.daily-close[hidden]{display:none}
+
+/* Result metrics use the original screenshot icon artwork. */
+.total>strong{display:flex;align-items:center;gap:10px}
+.result-score-icon{display:block;width:22px;height:27px;object-fit:contain}
+.result-stat-label{display:flex;align-items:center;gap:5px;white-space:nowrap}
+.result-stat-label img{display:block;width:19px;height:20px;object-fit:contain}
+
+/* Completion screen: a narrow media column and a white results panel. */
+#results{background:rgb(207,227,252)}
+.results-media{position:absolute;left:0;top:0;bottom:0;width:344px;display:flex;flex-direction:column;align-items:center;padding-top:72px;gap:32px}
+#results .share-art{position:static;display:block;width:284px;height:505px;border-radius:18px;box-shadow:0 10px 25px #0002}
+#results .share-button{position:static;display:block;flex:none;width:72px;height:72px;padding:0;border:0}
+.results-panel{position:absolute;left:344px;right:0;top:0;bottom:0;background:white;border-radius:32px 0 0 32px;padding:42px 36px;color:#111}
+.results-header{display:flex;align-items:center;justify-content:space-between;gap:20px;height:64px}
+#results .results-title{display:flex;align-items:center;justify-content:flex-start;gap:12px;position:static;margin:0;height:auto;font-size:32px;line-height:40px;white-space:nowrap}
+#results .complete-icon{display:block;width:38px;height:39px;border-radius:8px}
+#results .continue{position:static;font-size:22px;line-height:28px;padding:14px 26px;white-space:nowrap}
+.result-main-score{position:absolute;left:36px;right:36px;top:157px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px}
+.result-main-score .result-score-icon{width:36px;height:44px}
+.result-main-score .result-value{font-size:64px;line-height:72px;letter-spacing:-1px}
+.result-main-score .result-denominator{font-size:40px;color:#27323c;letter-spacing:-.5px}
+.result-value{white-space:nowrap;font-variant-numeric:tabular-nums}
+.result-value strong{font-weight:750}
+.result-caption{font-size:19px;line-height:25px;color:#657080;font-weight:500}
+.result-main-score .result-caption{font-size:22px;line-height:28px}
+.results-metrics{position:absolute;left:54px;right:54px;top:393px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px;row-gap:49px}
+.result-metric{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;background:transparent;border:0;padding:0;box-shadow:none}
+.result-metric>img{display:block;width:28px;height:30px;object-fit:contain}
+.result-metric .result-value{font-size:36px;line-height:44px;letter-spacing:-.6px}
+.result-metric .result-value>span{color:#27323c;font-weight:500}
+
+/* Result refinement: centered media, oval gauges and actions under the metrics. */
+.results-media{padding:0;justify-content:center;gap:16px}
+.finished-art{display:block;width:244px;height:244px;object-fit:contain;background:white;border-radius:18px;padding:12px;flex:none}
+#results .share-art{width:244px;height:434px;flex:none;border-radius:18px}
+#results .share-button{width:56px;height:56px}
+#results .share-button img{width:100%;height:100%}
+.results-header{justify-content:center;height:48px}
+#results .results-title{justify-content:center}
+.result-main-score{top:137px;gap:14px}
+.result-gauge{position:relative;display:flex;align-items:center;justify-content:center;width:294px;height:88px}
+.metric-ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.metric-ring rect{fill:none;stroke-width:3;vector-effect:non-scaling-stroke}
+.ring-track{stroke:#edf3e8}
+.ring-progress{stroke:#67e63d;stroke-linecap:round}
+.result-main-score .result-gauge{width:360px;height:108px}
+.result-main-score .result-value{font-size:64px;line-height:72px;display:flex;align-items:baseline;gap:9px}
+.result-main-score .result-value .result-maximum{font-size:40px;color:#27323c;letter-spacing:-.5px}
+.result-value .result-slash{color:#ced3da!important;font-weight:400;font-size:.8em}
+.result-caption{display:flex;align-items:center;justify-content:center;gap:8px}
+.result-caption img{display:block;width:20px;height:22px;object-fit:contain}
+.result-main-score .result-caption{color:#49df39}
+.result-main-score .result-caption .result-score-icon{width:22px;height:27px}
+.results-metrics{top:337px;row-gap:28px}
+.result-metric{gap:12px}
+.result-metric .result-caption{font-size:17px;line-height:24px}
+.result-metric .result-value{display:flex;align-items:baseline;gap:7px;font-size:34px;line-height:42px}
+.result-metric .result-value .result-maximum{font-size:30px}
+.results-actions{position:absolute;left:36px;right:36px;bottom:46px;display:flex;align-items:center;justify-content:center;gap:20px}
+#results .results-actions button{height:60px;min-width:230px;border:0;border-radius:32px;font-size:23px;font-weight:750;padding:14px 28px;line-height:30px}
+#results .repeat{background:white;color:black;box-shadow:0 4px 4px #0002,0 2px 16px #0000000d}
+#results .results-actions .continue{position:static}
+
+/* Content-sized gauges; the visible gap between rounded ends is 20px. */
+.result-gauge,.result-main-score .result-gauge{width:max-content;padding:0 28px;flex:none}
+.metric-ring path{fill:none;stroke-width:10;stroke-linecap:round;vector-effect:non-scaling-stroke}
+#results .results-actions button{height:68px;min-width:250px;border-radius:36px;font-size:25px;line-height:32px;padding:18px 32px}
+
+/* Halve the visible upper-row gap (176px → 88px) and align all actions. */
+.results-metrics{grid-template-columns:repeat(2,max-content);column-gap:88px;justify-content:center}
+.results-actions{bottom:46px}
+#results .results-actions button,#results .share-button{width:270px;min-width:270px;height:76px;border-radius:40px;font-size:26px;line-height:34px;padding:21px 32px}
+#results .share-button{position:absolute;left:37px;bottom:46px;right:auto;top:auto;display:flex;align-items:center;justify-content:center;margin:0;background:var(--green);box-shadow:0 4px 7px #0002;overflow:hidden;z-index:2}
+#results .share-button svg{display:block;width:32px;height:38px;fill:none;stroke:#111;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.results-media{bottom:138px}
+#results .finished-art{width:224px;height:224px}
+#results .share-art{width:224px;height:398px}
+
+#results .share-button{width:76px;min-width:76px;height:76px;left:134px;border-radius:50%;padding:19px}
+.result-main-score .result-value,.result-metric .result-value{align-items:center}
+.result-value .result-slash{display:block;flex:none;width:1px;height:32px;background:#ced3da;margin:0 4px;align-self:center}
+.result-main-score .result-value .result-slash{height:52px;margin:0 7px}
+#results .complete-icon{filter:none;background:transparent;border-radius:0}
+
+.result-value .result-slash{transform:rotate(15deg)}
+
+/* A peek of the next three lesson covers underneath the result action row. */
+.results-actions{z-index:3}
+.result-next-preview{position:absolute;left:50%;top:798px;width:236px;height:236px;transform:translateX(-50%);pointer-events:none;z-index:1}
+.result-next-preview .lesson-card{position:absolute;left:0;top:0;width:236px;height:236px;z-index:calc(3 - var(--stack-index));transform:translate(calc(var(--stack-index)*10px),calc(var(--stack-index)*-5px)) rotate(calc(-4deg + var(--stack-index)*6deg));box-shadow:0 -2px 14px #253b5814;border-radius:13px}
+.result-next-preview .lesson-card>p{display:none}
+.result-next-preview .art-box img,.flying-lesson .art-box>img{width:226px;height:189px}
+.next-leaving .result-next-preview{visibility:hidden}
+.next-arriving #next-grid .art-box{visibility:hidden}
+.next-arriving #next-grid p{opacity:0}
+.next-flight{position:absolute;inset:0;overflow:hidden;z-index:40;pointer-events:auto}
+.flying-lesson{position:absolute;width:236px;height:236px;transform-origin:center center}
+.flying-lesson .score-mini{background:#e4e7f2;color:#8b8aa4;display:flex;align-items:center;gap:1px;padding:4px 6px;height:26px;min-width:36px}
+.flying-lesson .score-mini .badge-stars{width:13px;height:17px}
+
+/* Result navigation and a more compact layout above the next-lesson previews. */
+.result-close{z-index:5;padding:0;overflow:hidden}
+.result-close img{display:block;width:45px;height:45px}
+.next-back{position:absolute;left:40px;top:40px;width:45px;height:45px;border:0;padding:9px;z-index:2}
+.next-back svg{display:block;width:27px;height:27px;fill:none;stroke:#111;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+.result-main-score{top:118px;gap:12px}
+.result-main-score .result-gauge{height:96px}
+.result-main-score .result-value{font-size:58px;line-height:66px}
+.result-main-score .result-value .result-maximum{font-size:37px}
+.result-main-score .result-value .result-slash{height:46px}
+.results-metrics{top:300px;row-gap:20px}
+.result-metric .result-gauge{height:78px}
+.result-metric{gap:10px}
+.results-actions{bottom:114px}
+#results .share-button{bottom:114px}
+.results-media{bottom:206px}
+#results .finished-art{width:204px;height:204px}
+#results .share-art{width:204px;height:363px}
+.result-next-preview{top:761px;width:316px}
+.result-next-preview .lesson-card{left:calc(var(--stack-index)*40px);top:0;transform:rotate(calc(-8deg + var(--stack-index)*8deg))}
+
+/* Let the left media fill its column independently of the right action row. */
+#results .share-button{bottom:24px}
+.results-media{top:24px;bottom:124px;gap:16px;justify-content:flex-start}
+#results .finished-art{width:236px;height:236px;flex:none}
+#results .share-art{width:236px;height:420px;flex:none}
+
+/* Unified prototype controls above the application viewport. */
+.prototype-heading{display:flex;align-items:center;gap:24px;margin:0 12px 14px}
+.prototype-heading .brand{flex:none}
+.prototype-heading .footer{display:flex;align-items:center;gap:24px;margin:0 0 0 auto}
+.prototype-controls{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 12px 18px;padding:14px 16px;background:#fff;border:1px solid #d8dce3;border-radius:14px}
+.prototype-controls .toolbar{margin:0;gap:6px;flex:none;white-space:nowrap;font-size:12px}
+.prototype-controls .control,.prototype-controls select{padding:8px}
+.prototype-controls .prototype-states{margin:0 0 0 auto;padding:0;border:0;border-radius:0;background:none;gap:10px}
+.prototype-controls .prototype-state-group{gap:8px}
+.prototype-controls .prototype-state-tabs{gap:2px;padding:3px}
+.prototype-controls .prototype-state-tabs button{padding:8px;font-size:12px;white-space:nowrap}
+.prototype-controls .prototype-history-control{font-size:12px;gap:4px}
+.prototype-states{display:flex;align-items:center;justify-content:space-between;gap:20px;margin:20px 12px 0;padding:16px 18px;background:#fff;border:1px solid #d8dce3;border-radius:14px;font:14px system-ui;color:#343b46}
+.prototype-states[hidden],.prototype-state-group[hidden],.prototype-history-control[hidden]{display:none}
+.prototype-state-group{display:flex;align-items:center;gap:16px}
+.prototype-state-label{font-size:12px;color:#7a8490;font-weight:650;white-space:nowrap}
+.prototype-state-tabs{display:flex;gap:5px;padding:4px;border-radius:10px;background:#edf0f5}
+.prototype-state-tabs button{border:0;padding:8px 12px;background:transparent;color:#647080;border-radius:7px;font-size:13px}
+.prototype-state-tabs button[aria-selected="true"]{background:white;color:#151b24;box-shadow:0 1px 4px #00000016}
+.prototype-history-control{display:flex;align-items:center;gap:8px;white-space:nowrap;cursor:pointer}
+.prototype-history-control input{accent-color:#3189e8;width:17px;height:17px}
+.daily-tabs button[hidden]{display:none}
+.tomorrow-mode .daily-status-dots{display:none}
+.daily-set-label{position:absolute;left:86px;top:84px;color:#65788e;font-size:15px}
+.daily-set-label[hidden]{display:none}
+.daily-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:270px;color:#6f91b3;padding:8px 0 30px}
+.daily-empty img{width:250px;height:165px;object-fit:contain}
+.daily-empty h2{font-size:21px;margin:12px 0 0;color:#587ba0}
+.daily-empty p{font:16px/24px system-ui;margin:7px 0 0;color:#7292b2}
+#results .points,#results:not([data-result-state="success"]) .result-metric .result-value strong{color:var(--result-number,#49df39)}
+#results .ring-progress{stroke:var(--result-progress,#67e63d)}
+#results .ring-track{stroke:var(--result-track,#edf3e8)}
+#results .result-main-score .result-caption{color:var(--result-number,#49df39)}
+#results[data-result-state="satisfactory"] .result-score-icon{filter:hue-rotate(-55deg) saturate(1.4)}
+#results[data-result-state="failed"] .result-score-icon{filter:hue-rotate(-100deg) saturate(1.7)}
+
+.daily-open .daily-card:is([data-art="butterfly"],[data-art="crocus"])::after{content:"";position:absolute;left:9px;top:18px;width:44px;height:24px;background:white;pointer-events:none}
+
+#courses .daily-card .daily-state.coming{top:auto;bottom:10px;left:10px;background:#83d6ff;color:#126394;font-size:14px;padding:4px 7px;gap:4px}
+#courses.daily-open .daily-card .daily-state.coming{top:196px;bottom:auto;left:12px;font-size:18px;padding:4px 8px}
+#courses .daily-card .daily-state .soon-icon{display:block;position:static;width:18px;height:18px;padding:0;object-fit:contain;border-radius:0;background:none}
+#courses.daily-open .daily-card .daily-state .soon-icon{width:20px;height:20px}
+</style></head><body>
+<main class="workspace">
+<header class="prototype-heading">
+<span class="brand">ArtWorkout <span class="meta">/ iPad · 1180 × 820 · HTML</span>
+</span>
+<div class="footer">
+<span id="caption">
+</span>
+<span>← → — экраны · Esc — курсы · H — зоны клика</span>
+</div>
+</header>
+<div class="prototype-controls" aria-label="Управление прототипом">
+<nav class="toolbar">
+<button class="control" id="back">←</button>
+<select id="screen-select" aria-label="Экран">
+</select>
+<button class="control" id="forward">→</button>
+<button class="control" data-go="courses">В начало</button>
+<label>
+<input type="checkbox" id="hints"> Зоны клика</label>
+</nav>
+<section class="prototype-states" id="prototype-states" aria-label="Состояния прототипа">
+<div class="prototype-state-group" id="home-state-controls"><span class="prototype-state-label">Уроки дня</span><div class="prototype-state-tabs" role="tablist" aria-label="Состояние стартовой страницы"><button role="tab" aria-selected="true" data-home-state="partial">Частично выполнены</button><button role="tab" aria-selected="false" data-home-state="none">Ни один не выполнен</button><button role="tab" aria-selected="false" data-home-state="all">Выполнены все</button></div></div>
+<label class="prototype-history-control" id="history-state-control" hidden><input type="checkbox" id="prototype-history" checked role="switch">Есть история</label>
+<div class="prototype-state-group" id="result-state-controls" hidden><span class="prototype-state-label">Результат урока</span><div class="prototype-state-tabs" role="tablist" aria-label="Состояние результата"><button role="tab" aria-selected="true" data-result-state="success">Успешно</button><button role="tab" aria-selected="false" data-result-state="satisfactory">Удовлетворительно</button><button role="tab" aria-selected="false" data-result-state="failed">Провалено</button></div></div>
+</section>
+</div>
+<div class="ipad">
+<span class="camera">
+</span>
+<div class="viewport" id="viewport">
+<div class="course-chrome">
+<aside class="sidebar">
+<button class="nav-image" data-action="placeholder" aria-label="Профиль"><img src="assets/nav-profile.png" alt=""></button>
+<button class="nav-image active" data-go="courses" aria-label="Курсы"><img src="assets/nav-courses.png" alt=""></button>
+<button class="nav-image" data-action="placeholder" aria-label="Совместное рисование"><img src="assets/nav-multiplayer.png" alt=""></button>
+<button class="nav-image has-notification" data-action="placeholder" aria-label="Winx"><img src="assets/nav-winx.png" alt=""></button>
+<button class="nav-image" data-action="placeholder" aria-label="Галерея"><img src="assets/nav-gallery.png" alt=""></button>
+<button class="nav-image settings" data-action="placeholder" aria-label="Настройки"><img src="assets/nav-settings.png" alt=""></button>
+</aside>
+<h1 class="courses-heading title">Курсы</h1>
+<div class="status">
+<button class="status-image energy" data-action="placeholder" aria-label="Серия: 1. Энергия: 1"><img src="assets/status-energy.png" alt=""><span class="energy-active"><img src="assets/status-active-flame.png" alt=""><span>1</span></span></button>
+<button class="status-image pro" data-action="placeholder" aria-label="Подписка PRO"><img src="assets/status-pro.png" alt=""></button>
+<button class="status-image robot" data-action="placeholder" aria-label="Помощник"><img src="assets/status-robot.png" alt=""></button>
+</div>
+<button class="circle daily-close" id="daily-close" hidden aria-label="Свернуть уроки дня"><img src="assets/next-close.png" alt=""></button>
+</div>
+<section class="page" id="courses" aria-label="Курсы"><div class="course-grid">
+<article class="daily" id="daily-shell">
+<div class="daily-summary"><div class="daily-kicker-row"><span class="daily-kicker">Уроки дня</span><div class="daily-status-dots" aria-label="Статусы трёх уроков дня"><span class="status-dot done" role="img" aria-label="Урок 1: Выполнено" title="Урок 1: Выполнено"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 10 3 3 7-7"/></svg></span><span class="status-dot progress" role="img" aria-label="Урок 2: В процессе" title="Урок 2: В процессе"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M10 6v4l3 2"/></svg></span><span class="status-dot fresh" role="img" aria-label="Урок 3: Не начато" title="Урок 3: Не начато"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 6 5-6 5Z"/></svg></span></div></div><h2 id="daily-selected-title">Снежная крепость</h2></div>
+<div class="daily-navigation"><button id="daily-prev" aria-label="Предыдущий урок дня"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button><button id="daily-next" aria-label="Следующий урок дня"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button></div>
+<span class="daily-reset" title="До следующей порции ежедневных уроков — 23 часа 17 минут"><img src="assets/daily-countdown.png" alt="До новых уроков: 23:17"></span>
+</article>
+<button class="course" data-action="placeholder">
+<span class="course-art"><img src="assets/advent.png" alt=""></span>
+<p>Адвент 2026</p>
+</button>
+<button class="course" data-action="placeholder">
+<span class="course-art"><img src="assets/christmas.png" alt=""></span>
+<p>Рождественские<br>приключения</p>
+</button>
+<button class="course" data-action="placeholder">
+<span class="course-art"><img src="assets/botanical.png" alt=""></span>
+<p>Зимние ботанические<br>зарисовки</p>
+</button>
+<button class="course" data-action="placeholder">
+<span class="course-art"><img src="assets/monsters.png" alt=""></span>
+<p>Жуткие Малыши</p>
+</button>
+<button class="course" data-action="placeholder">
+<span class="course-art"><img src="assets/thanks.png" alt=""></span>
+<p>Традиции Дня<br>благодарения</p>
+</button>
+<button class="course" data-action="placeholder">
+<span class="course-art"><img src="assets/band.png" alt=""></span>
+<p>Девичья группа</p>
+</button>
+</div>
+<div id="daily-cards" aria-label="Три урока дня"></div>
+<div class="daily-expanded-controls" inert>
+
+
+<div class="daily-tabs" role="tablist" aria-label="История уроков дня">
+<button role="tab" id="tab-upcoming" aria-selected="true" aria-controls="daily-tab-panel" tabindex="0" data-daily-tab="upcoming">Завтра <span class="tab-count">3</span></button>
+<button role="tab" id="tab-completed" aria-selected="false" aria-controls="daily-tab-panel" tabindex="-1" data-daily-tab="completed">История <span class="tab-count">7/13</span></button>
+<button role="tab" id="tab-missed" aria-selected="false" aria-controls="daily-tab-panel" tabindex="-1" data-daily-tab="missed">Пропущенные <span class="tab-count">4</span></button>
+</div>
+<div id="daily-tab-panel" role="tabpanel" aria-labelledby="tab-upcoming" tabindex="0"></div>
+</div>
+</section>
+<section class="page drawing-page" id="lesson" hidden aria-label="Рисование">
+<img class="drawing-art" id="drawing-art" src="assets/drawing.png" alt="Снежная крепость">
+<canvas class="ink" id="ink" width="988" height="820" aria-label="Холст для рисования">
+</canvas>
+<aside class="tools">
+<button class="drawing-control" data-go="courses" aria-label="Выйти из урока" style="top:17px;height:37px"><img src="assets/draw-menu.png" alt=""></button>
+<button class="drawing-control" data-action="undo" aria-label="Отменить" style="top:61px;height:37px"><img src="assets/draw-undo.png" alt=""></button>
+<button class="drawing-control" data-action="redo" aria-label="Повторить" style="top:105px;height:37px"><img src="assets/draw-redo.png" alt=""></button>
+<button class="drawing-control" data-action="picker" aria-label="Пипетка" style="top:235px;height:36px"><img src="assets/draw-picker.png" alt=""></button>
+<button class="drawing-control" data-action="brush-menu" aria-label="Выбрать кисть" style="top:493px;height:36px"><img src="assets/draw-brush.png" alt=""></button>
+<button class="drawing-control" data-action="fill" aria-label="Заливка" style="top:541px;height:36px"><img src="assets/draw-fill.png" alt=""></button>
+<button class="drawing-control" data-action="eraser" aria-label="Ластик" style="top:587px;height:36px"><img src="assets/draw-eraser.png" alt=""></button>
+<button class="drawing-control" data-action="fullscreen" aria-label="Полноэкранный холст" style="top:777px;height:30px"><img src="assets/draw-fullscreen.png" alt=""></button>
+<label class="drawing-color" title="Цвет кисти"><img src="assets/draw-color.png" alt=""><input type="color" id="color" value="#f1ceb6" aria-label="Цвет кисти"></label>
+<label class="drawing-size"><img src="assets/draw-size.png" alt=""><input type="range" id="size" min="1" max="30" value="8" aria-label="Толщина кисти"></label>
+</aside>
+<div class="brushes">
+<button class="selected" data-brush="round" aria-label="Круглая кисть"><img src="assets/draw-brush-0.png" alt=""></button>
+<button class="" data-brush="fine" aria-label="Тонкая кисть"><img src="assets/draw-brush-1.png" alt=""></button>
+<button class="" data-brush="marker" aria-label="Маркер"><img src="assets/draw-brush-2.png" alt=""></button>
+<button class="" data-brush="chalk" aria-label="Мел"><img src="assets/draw-brush-3.png" alt=""></button>
+<button class="" data-brush="pencil" aria-label="Карандаш"><img src="assets/draw-brush-4.png" alt=""></button>
+<button class="" data-brush="soft" aria-label="Мягкая кисть"><img src="assets/draw-brush-5.png" alt=""></button>
+<button class="" data-brush="ink" aria-label="Чернила"><img src="assets/draw-brush-6.png" alt=""></button>
+</div>
+<button class="finish" data-go="results" aria-label="Завершить урок"><img src="assets/draw-finish.png" alt=""></button>
+<button class="collapse-layers" data-action="collapse-layers" aria-label="Свернуть слои"><img src="assets/draw-collapse.png" alt=""></button>
+<aside class="layers" aria-label="Слои">
+<header>
+<button data-action="add-layer" aria-label="Добавить слой"><img src="assets/draw-add.png" alt=""></button>
+</header>
+<div id="layer-list">
+</div>
+</aside>
+</section>
+<section class="page" id="results" hidden aria-label="Урок пройден">
+<button class="circle close result-close" data-go="courses" aria-label="Закрыть результат урока"><img src="assets/next-close.png" alt=""></button>
+
+<aside class="results-media" aria-label="Готовая иллюстрация, видео и шэринг">
+<img class="finished-art" id="finished-art" src="assets/fort.png" alt="Готовая иллюстрация: Снежная крепость">
+<img class="share-art" src="assets/share.png" alt="Видео прохождения урока">
+
+</aside>
+<button class="green share-button" data-action="share" aria-label="Скачать рисунок"><svg viewBox="0 0 32 38" aria-hidden="true"><path d="M9 14H6a3 3 0 0 0-3 3v14a3 3 0 0 0 3 3h20a3 3 0 0 0 3-3V17a3 3 0 0 0-3-3h-3M16 24V3m-7 7 7-7 7 7"/></svg></button>
+<div class="results-panel">
+<header class="results-header"><h1 class="title results-title"><svg class="complete-icon" viewBox="0 0 44 44" aria-hidden="true"><defs><linearGradient id="completion-green" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#49e848"/><stop offset="1" stop-color="#0bbcc0"/></linearGradient></defs><rect x="2" y="2" width="29" height="29" rx="5" fill="none" stroke="url(#completion-green)" stroke-width="4"/><rect x="11" y="11" width="33" height="33" rx="5" fill="url(#completion-green)"/><text x="27" y="35" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="600" fill="white">+1</text></svg><span class="result-heading-text">Урок пройден</span></h1></header>
+<div class="result-main-score" aria-label="Счёт: 1345 из 1350">
+<div class="result-gauge" data-value="1345" data-max="1350"><svg class="metric-ring" aria-hidden="true"><path class="ring-track" pathLength="100"/><path class="ring-progress" pathLength="100"/></svg><div class="result-value"><strong class="points">1345</strong><span class="result-slash" aria-label="из"></span><span class="result-maximum">1350</span></div></div>
+<div class="result-caption"><img class="result-score-icon" src="assets/results-score-stars.png" alt=""><span>Счёт</span></div>
+</div>
+<div class="results-metrics"><div class="result-metric"><div class="result-gauge" data-value="995" data-max="1000"><svg class="metric-ring" aria-hidden="true"><path class="ring-track" pathLength="100"/><path class="ring-progress" pathLength="100"/></svg><div class="result-value"><strong class="points">995</strong><span class="result-slash" aria-label="из"></span><span class="result-maximum">1000</span></div></div><div class="result-caption"><img src="assets/results-accuracy.png" alt=""><span>Точность</span></div></div><div class="result-metric"><div class="result-gauge" data-value="300" data-max="300"><svg class="metric-ring" aria-hidden="true"><path class="ring-track" pathLength="100"/><path class="ring-progress" pathLength="100"/></svg><div class="result-value"><strong class="points">300</strong><span class="result-slash" aria-label="из"></span><span class="result-maximum">300</span></div></div><div class="result-caption"><img src="assets/results-line-quality.png" alt=""><span>Ровность линий</span></div></div><div class="result-metric"><div class="result-gauge" data-value="50" data-max="50"><svg class="metric-ring" aria-hidden="true"><path class="ring-track" pathLength="100"/><path class="ring-progress" pathLength="100"/></svg><div class="result-value"><strong class="points">50</strong><span class="result-slash" aria-label="из"></span><span class="result-maximum">50</span></div></div><div class="result-caption"><img src="assets/results-first-attempt.png" alt=""><span>С первой попытки</span></div></div><div class="result-metric"><div class="result-gauge" data-value="04:14" data-complete="true"><svg class="metric-ring" aria-hidden="true"><path class="ring-track" pathLength="100"/><path class="ring-progress" pathLength="100"/></svg><div class="result-value"><strong>04:14</strong></div></div><div class="result-caption"><img src="assets/results-time.png" alt=""><span>Время</span></div></div></div>
+<div class="results-actions"><button class="repeat" data-action="repeat-lesson">Повторить</button><button class="green continue" data-action="continue-next">Продолжить</button></div>
+<div class="result-next-preview next-grid" aria-hidden="true" inert></div>
+</div>
+</section>
+<section class="page" id="next" hidden aria-label="Следующий урок">
+<button class="circle next-back" data-action="return-results" aria-label="Назад к результату урока"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+<h1 class="title next-title">Следующий урок</h1>
+<button class="circle close" data-go="courses" aria-label="Закрыть"><img src="assets/next-close.png" alt=""></button>
+<div class="lesson-grid next-grid" id="next-grid">
+</div>
+</section>
+<div class="toast" id="toast" hidden role="status">
+</div>
+</div>
+</div>
+
+
+</main>
+<script>
+// Content and flow can be changed independently of the layout.
+const SCREENS=[['courses','Курсы'],['lesson','Рисование'],['results','Урок пройден'],['next','Следующий урок']];
+const LESSONS=[{title:'Снежная крепость',art:'fort',number:'343',score:1345},{title:'Зимние сумерки',art:'twilight',number:'344',soon:true},{title:'Заснеженный Балкон',art:'balcony',number:'345',soon:true},{title:'Снежная Лисица',art:'fox',number:'346',soon:true}];
+const NEXT=[{title:'Бабочка в воздухе',art:'butterfly',number:'108',score:0},{title:'Цветок крокуса',art:'crocus',number:'069',score:0},{title:'Лицо Тыквы',art:'pumpkin',number:'304',score:0}];
+const LAYER_ASSETS=['assets/draw-layer-0.png','assets/draw-layer-1.png','assets/draw-layer-2.png','assets/draw-layer-3.png','assets/draw-layer-4.png','assets/draw-layer-5.png','assets/draw-layer-6.png','assets/draw-layer-7.png','assets/draw-layer-8.png','assets/draw-layer-9.png','assets/draw-layer-10.png'];
+const ASSETS={"daily-snowglobe":"assets/daily-snowglobe.png","daily-owl":"assets/daily-owl.png","daily-skates":"assets/daily-skates.png","archive-teapot":"assets/archive-teapot.png","archive-whale":"assets/archive-whale.png","archive-bunny":"assets/archive-bunny.png","archive-lighthouse":"assets/archive-lighthouse.png","archive-mushrooms":"assets/archive-mushrooms.png","archive-lemon":"assets/archive-lemon.png","archive-turtle":"assets/archive-turtle.png","archive-balloon":"assets/archive-balloon.png","archive-penguin":"assets/archive-penguin.png","missed-dragon":"assets/missed-dragon.png","missed-bouquet":"assets/missed-bouquet.png","missed-camera":"assets/missed-camera.png","missed-cupcake":"assets/missed-cupcake.png",fort:'assets/fort.png',twilight:'assets/twilight.png',balcony:'assets/balcony.png',fox:'assets/fox.png',butterfly:'assets/butterfly.png',crocus:'assets/crocus.png',pumpkin:'assets/pumpkin.png',drawing:'assets/drawing.png'};
+const $=s=>document.querySelector(s);let current=0,selectedLesson=LESSONS[0];
+let prototypeHomeState="partial",prototypeHasHistory=true,prototypeResultState="success",selectedDailyTab="upcoming",dailyRevision=0;
+function card(item,next=false){const b=document.createElement('button');b.className='lesson-card';b.dataset.art=item.art;b.innerHTML=`<div class="art-box"><img src="${ASSETS[item.art]}" alt="">${item.score!==undefined?`<span class="score-mini">${next?'<img class="badge-stars" src="assets/next-score-icon.png" alt="">':'✦'}<span>${item.score}</span></span>`:''}${item.soon?'<span class="soon">⚑ Скоро</span>':''}<span class="badge">${item.number}</span></div><p>${item.title}</p>`;b.dataset.action='select-lesson';b.onclick=()=>{if(item.soon){toast('Этот урок скоро появится');return}selectedLesson=item;$('#drawing-art').src=next?ASSETS[item.art]:ASSETS.drawing;$('#drawing-art').alt=item.title;strokes=[];redo=[];draw();go('lesson')};return b}
+NEXT.forEach(l=>$('#next-grid').append(card(l,true)));
+[...$('#next-grid').children].forEach((item,i)=>{const preview=item.cloneNode(true);preview.style.setProperty('--stack-index',i);preview.tabIndex=-1;$('.result-next-preview').append(preview)});
+SCREENS.forEach(([id,title],i)=>$('#screen-select').add(new Option(`${i+1}. ${title}`,id)));
+function go(id,update=true){let i=SCREENS.findIndex(s=>s[0]===id);if(i<0)i=0;current=i;if(SCREENS[i][0]==='results'){$('#finished-art').src=ASSETS[selectedLesson.art];$('#finished-art').alt='Готовая иллюстрация: '+selectedLesson.title;}$('.course-chrome').hidden=SCREENS[i][0]!=='courses';document.querySelectorAll('.page').forEach(p=>p.hidden=p.id!==SCREENS[i][0]);$('#screen-select').value=SCREENS[i][0];$('#caption').textContent=`Экран ${i+1} из ${SCREENS.length} · ${SCREENS[i][1]}`;$('#back').disabled=i===0;$('#forward').disabled=i===SCREENS.length-1;refreshPrototypePanel();if(update&&location.hash.slice(1)!==SCREENS[i][0])location.hash=SCREENS[i][0]}
+$('#screen-select').onchange=e=>go(e.target.value);$('#back').onclick=()=>go(SCREENS[Math.max(0,current-1)][0]);$('#forward').onclick=()=>go(SCREENS[Math.min(SCREENS.length-1,current+1)][0]);$('#hints').onchange=e=>$('#viewport').classList.toggle('hints',e.target.checked);window.onhashchange=()=>go(location.hash.slice(1),false);
+let toastTimer;function toast(text){$('#toast').textContent=text;$('#toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').hidden=true,2500)}
+
+// The preview covers travel from the result stack into the real next-lesson row.
+let nextTransitionRunning=false;
+async function transitionToNextLesson(){
+ if(nextTransitionRunning)return;
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){go('next');return}
+ nextTransitionRunning=true;
+ const result=$('#results'),next=$('#next'),button=$('#results .continue'),viewport=$('#viewport');
+ const view=viewport.getBoundingClientRect(),stack=$('.result-next-preview').getBoundingClientRect();
+ const source=[...document.querySelectorAll('.result-next-preview .art-box')],targets=[...document.querySelectorAll('#next-grid .art-box')];
+ const overlay=document.createElement('div');overlay.className='next-flight';overlay.setAttribute('aria-hidden','true');viewport.append(overlay);
+ const covers=source.map((cover,i)=>{const clone=cover.cloneNode(true);const shell=document.createElement('div');shell.className='flying-lesson lesson-card';shell.dataset.art=NEXT[i].art;shell.append(clone);shell.style.cssText=`left:${stack.left-view.left+i*40}px;top:${stack.top-view.top}px;transform:rotate(${-8+i*8}deg)`;overlay.append(shell);return shell});
+ result.classList.add('next-leaving');result.inert=true;button.disabled=true;next.classList.add('next-arriving');next.hidden=false;next.inert=true;
+ const fadeOut=result.animate([{opacity:1},{opacity:0}],{duration:430,fill:'forwards'});
+ const fadeIn=next.animate([{opacity:0},{opacity:1}],{duration:530,fill:'forwards'});
+ const captions=[...next.querySelectorAll('#next-grid p')].map((caption,i)=>caption.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'translateY(0)'}],{duration:350,delay:430+i*55,easing:'ease-out',fill:'both'}));
+ const flights=covers.map((cover,i)=>{const target=targets[i].getBoundingClientRect();return cover.animate([{left:cover.style.left,top:cover.style.top,transform:cover.style.transform},{left:`${target.left-view.left}px`,top:`${target.top-view.top}px`,transform:'rotate(0deg)'}],{duration:720,delay:i*55,easing:'cubic-bezier(.22,.8,.22,1)',fill:'forwards'})});
+ await Promise.allSettled([...flights,...captions].map(a=>a.finished));
+ const stillOnResults=SCREENS[current][0]==='results';
+ fadeOut.cancel();fadeIn.cancel();overlay.remove();result.classList.remove('next-leaving');next.classList.remove('next-arriving');result.inert=false;next.inert=false;button.disabled=false;nextTransitionRunning=false;
+ go(stillOnResults?'next':SCREENS[current][0]);
+ captions.forEach(a=>a.cancel());
+}
+
+async function transitionBackToResults(){
+ if(nextTransitionRunning)return;
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){go('results');return}
+ nextTransitionRunning=true;
+ const result=$('#results'),next=$('#next'),viewport=$('#viewport'),view=viewport.getBoundingClientRect();
+ const source=[...document.querySelectorAll('#next-grid .art-box')];
+ const starts=source.map(c=>c.getBoundingClientRect());
+ const overlay=document.createElement('div');overlay.className='next-flight';overlay.setAttribute('aria-hidden','true');viewport.append(overlay);
+ const covers=source.map((cover,i)=>{const shell=document.createElement('div');shell.className='flying-lesson lesson-card';shell.dataset.art=NEXT[i].art;shell.style.cssText=`left:${starts[i].left-view.left}px;top:${starts[i].top-view.top}px;transform:rotate(0deg);z-index:${3-i}`;shell.append(cover.cloneNode(true));overlay.append(shell);return shell});
+ result.hidden=false;result.inert=true;result.classList.add('next-leaving');next.inert=true;next.classList.add('next-arriving');
+ const stack=$('.result-next-preview').getBoundingClientRect();
+ const fadeOut=next.animate([{opacity:1},{opacity:0}],{duration:430,fill:'forwards'});
+ const fadeIn=result.animate([{opacity:0},{opacity:1}],{duration:530,fill:'forwards'});
+ const flights=covers.map((cover,i)=>cover.animate([{left:cover.style.left,top:cover.style.top,transform:'rotate(0deg)'},{left:`${stack.left-view.left+i*40}px`,top:`${stack.top-view.top}px`,transform:`rotate(${-8+i*8}deg)`}],{duration:720,delay:(2-i)*55,easing:'cubic-bezier(.22,.8,.22,1)',fill:'forwards'}));
+ await Promise.allSettled(flights.map(a=>a.finished));
+ const stillOnNext=SCREENS[current][0]==='next';
+ fadeOut.cancel();fadeIn.cancel();overlay.remove();result.classList.remove('next-leaving');next.classList.remove('next-arriving');result.inert=false;next.inert=false;nextTransitionRunning=false;
+ go(stillOnNext?'results':SCREENS[current][0]);
+}
+// Drawing is an editable overlay; the original illustration remains a separate asset.
+const canvas=$('#ink'),ctx=canvas.getContext('2d');let strokes=[],redo=[],active=null,erasing=false,brush='round';
+function draw(){ctx.clearRect(0,0,canvas.width,canvas.height);for(const s of strokes){ctx.globalCompositeOperation=s.erase?'destination-out':'source-over';ctx.lineWidth=s.size;ctx.strokeStyle=s.color;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();s.points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));if(s.points.length===1)ctx.lineTo(s.points[0][0]+.1,s.points[0][1]);ctx.stroke()}ctx.globalCompositeOperation='source-over'}
+function point(e){const r=canvas.getBoundingClientRect();return [(e.clientX-r.left)*canvas.width/r.width,(e.clientY-r.top)*canvas.height/r.height]}
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);active={color:$('#color').value,size:brush==='fine'?2:Number($('#size').value),erase:erasing,points:[point(e)]};strokes.push(active);redo=[];draw()};canvas.onpointermove=e=>{if(active){active.points.push(point(e));draw()}};canvas.onpointerup=canvas.onpointercancel=()=>active=null;
+document.querySelectorAll('[data-brush]').forEach(b=>b.onclick=()=>{brush=b.dataset.brush;erasing=false;document.querySelectorAll('[data-brush]').forEach(x=>x.classList.toggle('selected',x===b))});
+function addLayer(index){const layer=document.createElement('div');layer.className='layer'+(index===2?' selected':'');layer.innerHTML=`<img src="${LAYER_ASSETS[index % LAYER_ASSETS.length]}" alt="Слой ${index+1}"><button class="eye" aria-label="Скрыть слой ${index+1}" aria-pressed="true"></button>`;layer.onclick=()=>{document.querySelectorAll('.layer').forEach(l=>l.classList.toggle('selected',l===layer))};layer.querySelector('button').onclick=e=>{e.stopPropagation();const visible=e.target.getAttribute('aria-pressed')==='true';e.target.setAttribute('aria-pressed',String(!visible));layer.querySelector('img').style.opacity=visible?'.15':'1';toast('Переключено превью слоя')};$('#layer-list').append(layer)}for(let i=0;i<11;i++)addLayer(i);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go],[data-action]');if(!b)return;if(b.dataset.go){if(b.dataset.go==='lesson'&&current===0){selectedLesson=LESSONS[0];$('#drawing-art').src=ASSETS.drawing;$('#drawing-art').alt=selectedLesson.title}go(b.dataset.go);return}switch(b.dataset.action){case 'placeholder':toast('Этот раздел пока не входит в прототип');break;case 'notify':toast('Уведомление включено для этого прототипа');break;case 'undo':if(strokes.length)redo.push(strokes.pop());draw();break;case 'redo':if(redo.length)strokes.push(redo.pop());draw();break;case 'clear':redo.push(...strokes.reverse());strokes=[];draw();break;case 'eraser':erasing=!erasing;b.classList.toggle('is-active',erasing);break;case 'brush-menu':$('.brushes').hidden=!$('.brushes').hidden;break;case 'picker':toast('Выберите цвет в палитре');$('#color').click();break;case 'fill':ctx.fillStyle=$('#color').value;toast('Выберите кисть, чтобы добавить цвет поверх рисунка');break;case 'fullscreen':$('#lesson').classList.toggle('canvas-only');break;case 'collapse-layers':$('#lesson').classList.toggle('layers-collapsed');break;case 'add-layer':addLayer($('#layer-list').children.length);break;case 'continue-next':transitionToNextLesson();break;case 'return-results':transitionBackToResults();break;case 'repeat-lesson':strokes=[];redo=[];draw();$('#drawing-art').src=ASSETS[selectedLesson.art];$('#drawing-art').alt=selectedLesson.title;go('lesson');break;case 'share':exportDrawing();break;}});
+async function exportDrawing(){const out=document.createElement('canvas');out.width=988;out.height=820;const c=out.getContext('2d');c.fillStyle='white';c.fillRect(0,0,988,820);const img=$('#drawing-art');await img.decode();c.drawImage(img,114,125,760,565);c.drawImage(canvas,0,0);const a=document.createElement('a');a.download='artworkout-drawing.png';a.href=out.toDataURL();a.click();toast('Рисунок сохранён')}
+
+
+// Match the pill path to the actual text width, including after font/content changes.
+function updateResultGauge(gauge){
+ const w=gauge.clientWidth,h=gauge.clientHeight;if(!w||!h)return;
+ const inset=5,r=(h-2*inset)/2,cx=w/2,halfGap=15;
+ const d=`M ${cx+halfGap} ${inset} H ${w-inset-r} A ${r} ${r} 0 0 1 ${w-inset-r} ${h-inset} H ${inset+r} A ${r} ${r} 0 0 1 ${inset+r} ${inset} H ${cx-halfGap}`;
+ const svg=gauge.querySelector('.metric-ring');svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
+ svg.querySelectorAll('path').forEach(p=>p.setAttribute('d',d));
+ const value=Number(gauge.dataset.value),max=Number(gauge.dataset.max);
+ const percent=max?Math.min(100,Math.max(0,value/max*100)):100;
+ svg.querySelector('.ring-progress').setAttribute('stroke-dasharray',`${percent} 100`);
+}
+const resultGaugeObserver=new ResizeObserver(entries=>entries.forEach(e=>updateResultGauge(e.target)));
+document.querySelectorAll('.result-gauge').forEach(gauge=>{resultGaugeObserver.observe(gauge);new MutationObserver(()=>updateResultGauge(gauge)).observe(gauge.querySelector('.result-value'),{subtree:true,childList:true,characterData:true});});
+// Three lessons per day. Status, artwork and archive entries are independently editable.
+const DAILY_BASE=[{"title": "Снежный шар", "art": "daily-snowglobe", "number": "343", "state": "done", "status": "Выполнено"}, {"title": "Совёнок в шарфе", "art": "daily-owl", "number": "344", "state": "progress", "status": "В процессе"}, {"title": "Зимние коньки", "art": "daily-skates", "number": "345", "state": "fresh", "status": "Не начато"}];
+let DAILY_LESSONS=DAILY_BASE.map(item=>({...item}));
+let dailyIndex=0,dailyOpen=false,dailyCycling=false,dailyCardNodes=[];
+function renderDailyCards(){$('#daily-cards').replaceChildren();
+dailyCardNodes=DAILY_LESSONS.map((item,index)=>{
+ const b=document.createElement('button');b.className='daily-card';b.dataset.art=item.art;b.style.setProperty('--index',index);b.innerHTML=`<img src="${ASSETS[item.art]}" alt=""><span class="card-number">${item.number}</span><span class="daily-card-title">${item.title}</span><span class="daily-state ${item.state}${item.availableTomorrow?' coming':''}">${item.availableTomorrow?'<img class="soon-icon" src="assets/soon-megaphone.png" alt="">':''}${item.status}</span>`;
+ b.onclick=()=>{if(!dailyOpen){setDailyOpen(true);return}startDailyLesson(item)};$('#daily-cards').append(b);return b;
+});
+}
+
+function updateDailyStack(){dailyCardNodes.forEach((b,i)=>{const slot=(i-dailyIndex+3)%3;b.style.setProperty('--slot',slot);b.tabIndex=dailyOpen||slot===0?0:-1;b.setAttribute('aria-label',`${DAILY_LESSONS[i].title} — ${DAILY_LESSONS[i].status}${dailyOpen?'':'. Развернуть уроки дня'}`)});const item=DAILY_LESSONS[dailyIndex];$('#daily-selected-title').textContent=item.title;document.querySelectorAll('.status-dot').forEach((dot,i)=>{dot.classList.toggle('current',i===dailyIndex);dot.setAttribute('aria-label',`Урок ${i+1}: ${DAILY_LESSONS[i].status}${i===dailyIndex?', выбран':''}`);dot.title=`Урок ${i+1}: ${DAILY_LESSONS[i].status}`})}
+async function cycleDaily(direction){if(dailyCycling||dailyOpen)return;dailyCycling=true;const revision=dailyRevision;const outgoing=dailyCardNodes[dailyIndex];outgoing.classList.add('departing');await new Promise(r=>setTimeout(r,220));if(revision!==dailyRevision)return;dailyIndex=(dailyIndex+direction+3)%3;updateDailyStack();outgoing.classList.remove('departing');await new Promise(r=>setTimeout(r,550));dailyCycling=false}
+function setDailyOpen(open){if(dailyCycling)return;dailyOpen=open;$('#courses').scrollTop=0;$('#courses').classList.toggle('daily-open',open);$('.daily-expanded-controls').inert=!open;$('.course-grid').inert=open;$('#daily-close').hidden=!open;$('.courses-heading').textContent=open?'Уроки дня':'Курсы';updateDailyStack();refreshPrototypePanel();if(open){$('#daily-close').focus()}else{dailyCardNodes[dailyIndex].focus()}}
+function startDailyLesson(item){if(item.availableTomorrow){toast('Эти уроки будут доступны завтра');return}selectedLesson=item;$('#drawing-art').src=ASSETS[item.art];$('#drawing-art').alt=item.title;strokes=[];redo=[];draw();go('lesson')}
+$('#daily-prev').onclick=()=>cycleDaily(-1);$('#daily-next').onclick=()=>cycleDaily(1);$('#daily-close').onclick=()=>setDailyOpen(false);
+const DAILY_ARCHIVE={"upcoming": [{"title": "Снежная Лисица", "art": "fox", "number": "346", "date": "Завтра"}, {"title": "Бабочка в воздухе", "art": "butterfly", "number": "108", "date": "Завтра"}, {"title": "Цветок крокуса", "art": "crocus", "number": "069", "date": "Завтра"}], "completed": [{"title": "Чайник с цветами", "art": "archive-teapot", "number": "330", "date": "8 декабря", "done": true}, {"title": "Космический кит", "art": "archive-whale", "number": "329", "date": "8 декабря", "done": true}, {"title": "Кролик с морковкой", "art": "archive-bunny", "number": "328", "date": "8 декабря", "done": true}, {"title": "Маяк у моря", "art": "archive-lighthouse", "number": "327", "date": "7 декабря", "done": true}, {"title": "Лесные грибы", "art": "archive-mushrooms", "number": "326", "date": "7 декабря", "done": true}, {"title": "Ветка лимона", "art": "archive-lemon", "number": "325", "date": "7 декабря", "done": true}, {"title": "Морская черепаха", "art": "archive-turtle", "number": "324", "date": "6 декабря", "done": true}, {"title": "Воздушный шар", "art": "archive-balloon", "number": "323", "date": "6 декабря", "done": false}, {"title": "Пингвин на льдине", "art": "archive-penguin", "number": "322", "date": "6 декабря", "done": false}, {"title": "Снежная крепость", "art": "fort", "number": "340", "date": "5 декабря", "done": false}, {"title": "Зимние сумерки", "art": "twilight", "number": "339", "date": "5 декабря", "done": false}, {"title": "Заснеженный Балкон", "art": "balcony", "number": "338", "date": "5 декабря", "done": false}, {"title": "Лицо Тыквы", "art": "pumpkin", "number": "304", "date": "4 декабря", "done": false}], "missed": [{"title": "Маленький дракон", "art": "missed-dragon", "number": "320", "date": "7 декабря"}, {"title": "Букет ромашек", "art": "missed-bouquet", "number": "319", "date": "6 декабря"}, {"title": "Розовый фотоаппарат", "art": "missed-camera", "number": "318", "date": "5 декабря"}, {"title": "Вишнёвый капкейк", "art": "missed-cupcake", "number": "317", "date": "4 декабря"}]};
+function selectDailyTab(key){if(prototypeHomeState==='all'&&key==='upcoming')key='completed';selectedDailyTab=key;document.querySelectorAll('[data-daily-tab]').forEach(b=>{const active=b.dataset.dailyTab===key;b.setAttribute('aria-selected',String(active));b.tabIndex=active?0:-1});const panel=$('#daily-tab-panel');panel.setAttribute('aria-labelledby','tab-'+key);panel.replaceChildren();if(!prototypeHasHistory&&key!=='upcoming'){renderEmptyDailyState(panel,key);return}const heading=document.createElement('p');heading.className='daily-history-heading';heading.textContent={upcoming:'Наши профессиональные художники ежедневно создают свежий контент',completed:'7 выполненных уроков из 13 в истории',missed:'К этим урокам можно вернуться в любое время'}[key];panel.append(heading);const grid=document.createElement('div');grid.className='daily-history-grid';DAILY_ARCHIVE[key].forEach(item=>{const b=document.createElement('button');b.className='history-card';b.dataset.art=item.art;const state=key==='upcoming'?'fresh':key==='completed'&&item.done?'done':key==='completed'?'fresh':'progress';const status=key==='upcoming'?'Скоро':key==='completed'?(item.done?'Выполнено':'Не завершено'):'Пропущено';b.innerHTML=`<img src="${ASSETS[item.art]}" alt=""><span class="badge lesson-number">${item.number}</span><strong>${item.title}</strong><small>${item.date}</small>${key==='upcoming'?'':`<span class="daily-state ${state}">${status}</span>`}`;b.onclick=()=>key==='upcoming'?toast('Урок будет доступен завтра'):startDailyLesson(item);grid.append(b)});panel.append(grid)}
+document.querySelectorAll('[data-daily-tab]').forEach((b,i,buttons)=>{b.onclick=()=>selectDailyTab(b.dataset.dailyTab);b.onkeydown=e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();e.stopPropagation();const visible=[...buttons].filter(tab=>!tab.hidden),index=visible.indexOf(b),next=e.key==='Home'?0:e.key==='End'?visible.length-1:(index+(e.key==='ArrowRight'?1:visible.length-1))%visible.length;visible[next].focus();selectDailyTab(visible[next].dataset.dailyTab)}});
+
+
+// Prototype controls live outside the iPad, and preserve their choices across screens.
+function refreshPrototypePanel(){
+ const screen=SCREENS[current][0];
+ $('#prototype-states').hidden=!['courses','results'].includes(screen);
+ $('#home-state-controls').hidden=screen!=='courses';
+ $('#history-state-control').hidden=screen!=='courses'||!dailyOpen;
+ $('#result-state-controls').hidden=screen!=='results';
+}
+const STATUS_ICONS={done:'<path d="m5 10 3 3 7-7"/>',progress:'<circle cx="10" cy="10" r="6"/><path d="M10 6v4l3 2"/>',fresh:'<path d="m8 5 6 5-6 5Z"/>'};
+function refreshDailyTabCounts(){
+ $('#tab-upcoming').hidden=prototypeHomeState==='all';
+ $('#tab-completed .tab-count').textContent=prototypeHasHistory?'7/13':'0';
+ $('#tab-missed .tab-count').textContent=prototypeHasHistory?'4':'0';
+}
+function applyPrototypeHomeState(state){
+ prototypeHomeState=state;dailyRevision++;dailyCycling=false;dailyIndex=0;
+ DAILY_LESSONS=state==='all'?DAILY_ARCHIVE.upcoming.map(item=>({...item,state:'fresh',status:'Скоро',availableTomorrow:true})):DAILY_BASE.map(item=>({...item,...(state==='none'?{state:'fresh',status:'Не начато'}:{})}));
+ $('#courses').classList.toggle('tomorrow-mode',state==='all');
+ $('.daily-kicker').textContent=state==='all'?'Завтрашние уроки':'Уроки дня';
+
+ document.querySelectorAll('.status-dot').forEach((dot,i)=>{dot.className='status-dot '+DAILY_LESSONS[i].state;dot.querySelector('svg').innerHTML=STATUS_ICONS[DAILY_LESSONS[i].state]});
+ document.querySelectorAll('[data-home-state]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.homeState===state)));
+ renderDailyCards();updateDailyStack();refreshDailyTabCounts();selectDailyTab(selectedDailyTab);refreshPrototypePanel();
+}
+function renderEmptyDailyState(panel,key){
+ const title=key==='completed'?'История пока пуста':'Нет пропущенных уроков';
+ const subtitle=key==='completed'?'Здесь появятся уроки, которые ты пройдёшь':'Все новые уроки будут ждать тебя здесь';
+ panel.innerHTML=`<div class="daily-empty" role="status"><img src="assets/empty-sleeping-cat.png" alt="Спящий котик"><h2>${title}</h2><p>${subtitle}</p></div>`;
+}
+const RESULT_PRESETS={
+ success:{values:[1345,995,300,50,'04:14'],color:'#67e63d',valueColor:'#49df39',track:'#edf3e8',title:'Урок пройден',icon:'+1'},
+ satisfactory:{values:[920,700,200,20,'06:32'],color:'#efb52f',valueColor:'#dfa21a',track:'#fbf2dc',title:'Урок пройден',icon:'+1'},
+ failed:{values:[290,220,70,0,'09:48'],color:'#ee665d',valueColor:'#e9524b',track:'#fcebea',title:'Урок не пройден',icon:'!'}
+};
+function applyPrototypeResultState(state){
+ prototypeResultState=state;const preset=RESULT_PRESETS[state],page=$('#results');page.dataset.resultState=state;
+ page.style.setProperty('--result-progress',preset.color);page.style.setProperty('--result-number',preset.valueColor);page.style.setProperty('--result-track',preset.track);
+ document.querySelectorAll('#results .result-gauge').forEach((gauge,i)=>{gauge.dataset.value=preset.values[i];gauge.querySelector('.result-value strong').textContent=preset.values[i];updateResultGauge(gauge)});
+ $('.result-main-score').setAttribute('aria-label',`Счёт: ${preset.values[0]} из 1350`);
+ $('.result-heading-text').textContent=preset.title;
+ $('#results .complete-icon text').textContent=preset.icon;
+ $('#results .complete-icon stop').setAttribute('stop-color',state==='failed'?preset.color:'#49e848');
+ $('#results .complete-icon stop:last-child').setAttribute('stop-color',state==='failed'?preset.valueColor:'#0bbcc0');
+ document.querySelectorAll('[data-result-state]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.resultState===state)));
+ refreshPrototypePanel();
+}
+document.querySelectorAll('[data-home-state]').forEach(b=>b.onclick=()=>applyPrototypeHomeState(b.dataset.homeState));
+document.querySelectorAll('[data-result-state]').forEach(b=>b.onclick=()=>applyPrototypeResultState(b.dataset.resultState));
+$('#prototype-history').onchange=e=>{prototypeHasHistory=e.target.checked;refreshDailyTabCounts();selectDailyTab(selectedDailyTab)};
+
+// Keyboard navigation for the prototype's state tabs.
+document.querySelectorAll('.prototype-state-tabs').forEach(group=>{const buttons=[...group.querySelectorAll('button')];buttons.forEach((button,index)=>{button.onkeydown=e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();e.stopPropagation();const next=e.key==='Home'?0:e.key==='End'?buttons.length-1:(index+(e.key==='ArrowRight'?1:buttons.length-1))%buttons.length;buttons[next].focus();buttons[next].click()}})});
+
+applyPrototypeHomeState('partial');applyPrototypeResultState('success');
+document.addEventListener('keydown',e=>{if(e.target.matches('input,select,textarea')||e.metaKey||e.ctrlKey||e.altKey)return;if(e.key==='ArrowRight')go(SCREENS[Math.min(SCREENS.length-1,current+1)][0]);if(e.key==='ArrowLeft')go(SCREENS[Math.max(0,current-1)][0]);if(e.key==='Escape'){if(dailyOpen&&current===0)setDailyOpen(false);else go('courses');}if(e.key.toLowerCase()==='h'){$('#hints').checked=!$('#hints').checked;$('#hints').dispatchEvent(new Event('change'))}});go(location.hash.slice(1)||'courses',false);
+</script></body></html>

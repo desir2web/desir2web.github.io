@@ -1,0 +1,85 @@
+{
+  "mode": "built-in image_gen",
+  "assets": [
+    {
+      "file": "assets/daily-snowglobe.png",
+      "subject": "A charming snow globe containing a tiny red winter cabin and two evergreen trees",
+      "style": "Clean hand-drawn flat vector-like illustration, rounded simple organic shapes, pastel lavender snow shadows, cream snow, warm red and turquoise accents, minimal subtle line work, children-friendly drawing tutorial style. Centered isolated subject occupying 80% of a square, pure white background, no border, no text, no numbers, no badges, no UI."
+    },
+    {
+      "file": "assets/daily-owl.png",
+      "title": "Совёнок в шарфе",
+      "prompt": "Use case: illustration-story. Asset type: square drawing lesson illustration. Primary subject: a round lavender baby owl wearing a teal knitted scarf, sitting on a snowy branch with three red berries. Clean charming hand-drawn flat vector-like illustration with rounded simple organic shapes, pastel lavender shadows, cream, coral and turquoise accents, minimal expressive linework, children's drawing tutorial style. Center a single coherent isolated subject occupying about 78% of the square canvas. Pure white background. No text, numbers, badges, borders, interface or watermark. This is final artwork, not a UI mockup."
+    },
+    {
+      "file": "assets/daily-skates.png",
+      "title": "Зимние коньки",
+      "prompt": "Use case: illustration-story. Asset type: square drawing lesson illustration. Primary subject: a pair of coral red ice skates tied together with cream laces, with a small sprig of holly and three lavender snowflakes. Clean charming hand-drawn flat vector-like illustration with rounded simple organic shapes, pastel lavender shadows, cream, coral and turquoise accents, minimal expressive linework, children's drawing tutorial style. Center a single coherent isolated subject occupying about 78% of the square canvas. Pure white background. No text, numbers, badges, borders, interface or watermark. This is final artwork, not a UI mockup."
+    },
+    {
+      "file": "assets/archive-teapot.png",
+      "title": "Чайник с цветами",
+      "prompt": "Use case: illustration-story. Asset type: square drawing lesson illustration. Primary subject: a turquoise ceramic teapot with a cheerful cluster of pink cosmos flowers growing out of it. Clean charming hand-drawn flat vector-like illustration with rounded simple organic shapes, pastel lavender shadows, cream, coral and turquoise accents, minimal expressive linework, children's drawing tutorial style. Center a single coherent isolated subject occupying about 78% of the square canvas. Pure white background. No text, numbers, badges, borders, interface or watermark. This is final artwork, not a UI mockup."
+    },
+    {
+      "file": "assets/archive-whale.png",
+      "title": "Космический кит",
+      "prompt": "Use case: illustration-story. Asset type: square drawing lesson illustration. Primary subject: a friendly indigo whale floating among pastel stars, a crescent moon and coral planets. Clean charming hand-drawn flat vector-like illustration with rounded simple organic shapes, pastel lavender shadows, cream, coral and turquoise accents, minimal expressive linework, children's drawing tutorial style. Center a single coherent isolated subject occupying about 78% of the square canvas. Pure white background. No text, numbers, badges, borders, interface or watermark. This is final artwork, not a UI mockup."
+    },
+    {
+      "file": "assets/archive-bunny.png",
+      "title": "Кролик с морковкой",
+      "prompt": "Use case: illustration-story. Asset type: square drawing lesson illustration. Primary subject: a soft cream rabbit with long pink ears holding a bright orange carrot, sitting on a little patch of green grass. Clean charming hand-drawn flat vector-like illustration with rounded simple organic shapes, pastel lavender shadows, cream, coral and turquoise accents, minimal expressive linework, children's drawing tutorial style. Center a single coherent isolated subject occupying about 78% of the square canvas. Pure white background. No text, numbers, badges, borders, interface or watermark. This is final artwork, not a UI mockup."
+    },
+    {
+      "file": "assets/archive-lighthouse.png",
+      "title": "Маяк у моря",
+      "prompt": "Use case: illustration-story. Asset type: square drawing lesson illustration. Primary subject: a coral and cream striped lighthouse on a tiny rock with stylized turquoise sea waves and two seagulls. Clean charming hand-drawn flat vector-like illustration with rounded simple organic shapes, pastel lavender shadows, cream, coral and turquoise accents, minimal expressive linework, children's drawing tutorial style. Center a single coherent isolated subject occupying about 78% of the square canvas. Pure white background. No text, numbers, badges, borders, interface or watermark. This is final artwork, not a UI mockup."
+    },
+    {
+      "file": "assets/archive-mushrooms.png",
+      "title": "Лесные грибы",
+      "prompt": "Use case: illustration-story. Asset type: square drawing lesson illustration. Primary subject: three cheerful red spotted woodland mushrooms with cream stems and small fern leaves. Clean charming hand-drawn flat vector-like illustration with rounded simple organic shapes, pastel lavender shadows, cream, coral and turquoise accents, minimal expressive linework, children's drawing tutorial style. Center a single coherent isolated subject occupying about 78% of the square canvas. Pure white background. No text, numbers, badges, borders, interface or watermark. This is final artwork, not a UI mockup."
+    },
+    {
+      "file": "assets/archive-lemon.png",
+      "title": "Ветка лимона",
+      "prompt": "Use case: illustration-story. Asset type: square drawing lesson illustration. Primary subject: two bright yellow lemons on a graceful leafy branch with small white blossoms. Clean charming hand-drawn flat vector-like illustration with rounded simple organic shapes, pastel lavender shadows, cream, coral and turquoise accents, minimal expressive linework, children's drawing tutorial style. Center a single coherent isolated subject occupying about 78% of the square canvas. Pure white background. No text, numbers, badges, borders, interface or watermark. This is final artwork, not a UI mockup."
+    },
+    {
+      "file": "assets/archive-turtle.png",
+      "title": "Морская черепаха",
+      "prompt": "Use case: illustration-story. Asset type: square drawing lesson illustration. Primary subject: a cute sea turtle with a patterned turquoise shell swimming above a small pink coral. Clean charming hand-drawn flat vector-like illustration with rounded simple organic shapes, pastel lavender shadows, cream, coral and turquoise accents, minimal expressive linework, children's drawing tutorial style. Center a single coherent isolated subject occupying about 78% of the square canvas. Pure white background. No text, numbers, badges, borders, interface or watermark. This is final artwork, not a UI mockup."
+    },
+    {
+      "file": "assets/archive-balloon.png",
+      "title": "Воздушный шар",
+      "prompt": "Use case: illustration-story. Asset type: square drawing lesson illustration. Primary subject: a lavender and peach hot air balloon with a small wicker basket floating between two fluffy cream clouds. Clean charming hand-drawn flat vector-like illustration with rounded simple organic shapes, pastel lavender shadows, cream, coral and turquoise accents, minimal expressive linework, children's drawing tutorial style. Center a single coherent isolated subject occupying about 78% of the square canvas. Pure white background. No text, numbers, badges, borders, interface or watermark. This is final artwork, not a UI mockup."
+    },
+    {
+      "file": "assets/archive-penguin.png",
+      "title": "Пингвин на льдине",
+      "prompt": "Use case: illustration-story. Asset type: square drawing lesson illustration. Primary subject: a round little navy penguin wearing an orange scarf on a lavender ice floe with tiny snowflakes. Clean charming hand-drawn flat vector-like illustration with rounded simple organic shapes, pastel lavender shadows, cream, coral and turquoise accents, minimal expressive linework, children's drawing tutorial style. Center a single coherent isolated subject occupying about 78% of the square canvas. Pure white background. No text, numbers, badges, borders, interface or watermark. This is final artwork, not a UI mockup."
+    },
+    {
+      "file": "assets/missed-dragon.png",
+      "title": "Маленький дракон",
+      "prompt": "Use case: illustration-story. Asset type: square drawing lesson illustration. Primary subject: a friendly mint green baby dragon with lilac wings curled around a small golden star. Clean charming hand-drawn flat vector-like illustration with rounded simple organic shapes, pastel lavender shadows, cream, coral and turquoise accents, minimal expressive linework, children's drawing tutorial style. Center a single coherent isolated subject occupying about 78% of the square canvas. Pure white background. No text, numbers, badges, borders, interface or watermark. This is final artwork, not a UI mockup."
+    },
+    {
+      "file": "assets/missed-bouquet.png",
+      "title": "Букет ромашек",
+      "prompt": "Use case: illustration-story. Asset type: square drawing lesson illustration. Primary subject: a simple bouquet of white daisies and lavender wildflowers tied with a coral ribbon. Clean charming hand-drawn flat vector-like illustration with rounded simple organic shapes, pastel lavender shadows, cream, coral and turquoise accents, minimal expressive linework, children's drawing tutorial style. Center a single coherent isolated subject occupying about 78% of the square canvas. Pure white background. No text, numbers, badges, borders, interface or watermark. This is final artwork, not a UI mockup."
+    },
+    {
+      "file": "assets/missed-camera.png",
+      "title": "Розовый фотоаппарат",
+      "prompt": "Use case: illustration-story. Asset type: square drawing lesson illustration. Primary subject: a playful coral pink retro camera with a large navy lens, a teal strap and two little sparkle shapes. Clean charming hand-drawn flat vector-like illustration with rounded simple organic shapes, pastel lavender shadows, cream, coral and turquoise accents, minimal expressive linework, children's drawing tutorial style. Center a single coherent isolated subject occupying about 78% of the square canvas. Pure white background. No text, numbers, badges, borders, interface or watermark. This is final artwork, not a UI mockup."
+    },
+    {
+      "file": "assets/missed-cupcake.png",
+      "title": "Вишнёвый капкейк",
+      "prompt": "Use case: illustration-story. Asset type: square drawing lesson illustration. Primary subject: a cupcake in a lavender paper case with cream frosting, one shiny red cherry and a small mint leaf. Clean charming hand-drawn flat vector-like illustration with rounded simple organic shapes, pastel lavender shadows, cream, coral and turquoise accents, minimal expressive linework, children's drawing tutorial style. Center a single coherent isolated subject occupying about 78% of the square canvas. Pure white background. No text, numbers, badges, borders, interface or watermark. This is final artwork, not a UI mockup."
+    }
+  ]
+}

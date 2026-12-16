@@ -111,3 +111,21 @@ Desktop section art begins 80px below the short section label; mobile keeps 80px
 ## VocaWord screenshots
 
 Replace each `.voca-shot .shot-stage` with an image, retaining the figure and caption. The page includes six slots: Home Screen hero, multiple dictionaries and Lock Screen widgets, dictionary and word card, practice before/after revealing a translation, import and resulting dictionary, Apple Watch Smart Stack. Use matching aspect ratios within each pair. Captions currently describe the requested assets; update them to visitor-facing captions when inserting the screenshots. No App Store URL has been supplied, so the primary action links to the features.
+
+## Simple Tuner and Metronome
+
+`simple-tuner/index.html` uses the shared VocaWord layout with Russian and English copy based on the SimpleTuner project. The App Store link is https://apps.apple.com/app/id6846722420. Screenshots currently reuse VocaWord assets and should be replaced later. Its separate privacy policy is at `/simple-tuner/privacy/`, dated December 13, 2026; the supplied VocaWord policy text is retained with the app name replaced.
+
+Simple Tuner hover decorations use three circular grainy audio textures: balanced, sparse and dense (`assets/waves/circular-{name}-{600,1200}.webp`). CSS image-set selects 1x/2x density. Textures cycle across the seven sections with distinct rotations and one unique CSS accent per section. Each section has one large centered decoration at its top edge, with the upper half clipped. Transparent masks use lossless WebP with 16 alpha levels. Fine-pointer hover and reduced-motion behavior are preserved. Earlier graphic experiments are no longer referenced.
+
+The first three Simple Tuner sections use circular waveforms. Subsequent sections use horizontal grainy waveforms (`horizontal-{swell,bursts,rhythm}-{600,1200}.webp`) fading from silence into signal and back into silence. Horizontal forms stay level and fully within the section; the final reuse is mirrored.
+
+Simple Tuner now alternates circular and horizontal waveforms, starting with the unchanged balanced circle in the hero. Both forms are centered on each section’s top edge with their upper halves clipped. The three horizontal textures appear once each; the final circle reuses the balanced texture with a different rotation.
+
+Simple Tuner screenshots are shown only in the hero; feature sections contain text and waveform decorations without screenshot galleries. The hero still temporarily uses VocaWord screenshots.
+
+## Simple Tuner hero screenshots
+
+The hero uses actual Simple Tuner screenshots in `assets/screenshots/simple-tuner/`. iPhone Main and Settings switch between light and dark with the site theme. Apple Watch uses the supplied dark interface in both themes. Two overlapping watches sit left of the overlapping phones. All four layers have individual parallax speeds; reduced motion disables movement. Phone WebP variants are 320/640/887 pixels wide; Watch variants are 264/526. Quality 90, original transparent alpha retained, responsive srcset/sizes; source PNGs remain untouched. Optimization report: `tmp/tuner-screenshot-optimization.json` (not deployed).
+
+On desktop (over 1000px), the Simple Tuner hero gives the device composition 62.5% of the available grid space, making all devices about 25% larger. The note below the download badge shares VocaWord’s free-use and optional-support copy in both languages.

@@ -20,7 +20,7 @@ jobs:
         run: |
           mkdir _site
           cp index.html CNAME .nojekyll _site/
-          cp -R assets vocaword _site/
+          cp -R assets vocaword simple-tuner _site/
           mkdir _site/artworkout
           cp artworkout/index.html _site/artworkout/
           cp -R artworkout/output _site/artworkout/

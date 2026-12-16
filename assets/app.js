@@ -64,7 +64,69 @@ Object.assign(copy.en, {
 copy.en.storageNotice = 'This site saves your selected language and theme in your browser’s local storage. These settings are not used for tracking and are not sent to a server. You can remove them by clearing this site’s data in your browser.';
 Object.assign(copy.en, {"watchGallery0": "Smart Stack widget", "watchGallery1": "Analog watch face complication", "watchGallery2": "Modular watch face complication", "watchGallery3": "Word card on Apple Watch", "watchBody": "Review words when your iPhone is out of reach. Add a VocaWord widget to the Smart Stack or a complication to your watch face — a word and its translation are just a glance away.", "watchNote": "Your library transfers from iPhone. Choose a dictionary for your widget and watch face, and add or edit words on your phone.", "watchSettingsCaption": "Set up your watch face in the Watch app on iPhone."});
 Object.assign(copy.en, {"watchBody": "Review words when your iPhone is out of reach. Add a VocaWord widget to the Smart Stack or a complication to an analog or modular watch face \u2014 a word and its translation are just a glance away. You can also open a separate word card on your watch.", "watchSetupCopy": "Add a complication and set up your watch face in the Watch app on iPhone."});
+Object.assign(copy.en, {
+  "tunerVocaHeadline": "Tune up.<br>Keep the rhythm.",
+  "tunerVocaIntro": "A chromatic tuner and metronome on one screen. Tune your instrument and practice at your own pace on iPhone, iPad and Apple Watch.",
+  "tunerVocaPlatform": "Tuner · Metronome · Apple Watch",
+  "tunerVocaStrip1": "Tuner with A4 reference at 424–454 Hz",
+  "tunerVocaStrip2": "Metronome at 20–300 BPM",
+  "tunerVocaStrip3": "iPhone, iPad and Apple Watch",
+  "tunerWidgetsLabel": "Tuner",
+  "tunerWidgetsTitle": "The right note.<br>At a glance.",
+  "tunerWidgetsBody": "Allow microphone access to detect the note, octave and deviation in cents. The indicator’s color and position show which way to adjust your instrument.",
+  "tunerWidgetsNote": "The arrow disappears within ±10 cents of the target. With a weak signal, the indicator turns gray.",
+  "tunerDictionariesLabel": "Metronome",
+  "tunerDictionariesTitle": "Your tempo.<br>Your rhythm.",
+  "tunerDictionariesBody": "Choose a tempo from 20 to 300 BPM and a time signature. Tap the beat circles to change accents; the current beat is highlighted during playback.",
+  "tunerDictionariesNote": "Your tempo stays the same when you change the time signature. Choose from three sounds: Click, Wood or Bell.",
+  "tunerPracticeLabel": "Working together",
+  "tunerPracticeTitle": "Pitch and rhythm.<br>On one screen.",
+  "tunerPracticeBody": "Use the tuner and metronome together. While the tuner is on, the metronome is silent: follow the beats on screen and use vibration on iPhone.",
+  "tunerPracticeNote": "Visual beats work with or without sound. Vibration is controlled separately and is unavailable on iPad.",
+  "tunerTransferLabel": "Settings",
+  "tunerTransferTitle": "For your instrument.<br>For your practice.",
+  "tunerTransferBody": "Adjust the A4 reference from 424 to 454 Hz and set tuner sensitivity. Choose a metronome sound and enable vibration; your settings are saved between sessions.",
+  "tunerTransferNote": "Tempo, A4, time signature, accents and other settings sync with paired Apple Watch. Open both apps at least once to get started.",
+  "tunerWatchTitle": "Tools at hand.<br>Even without your phone.",
+  "tunerWatchBody": "The standalone Apple Watch app uses the watch microphone for tuning, and its speaker and haptics for the metronome. Tap beats around the ring to change accents.",
+  "tunerWatchNote": "Turn the Digital Crown to adjust volume on the main screen. In settings, select BPM, A4HZ or SCALE and turn the crown to change its value.",
+  "tunerWatchSetupCopy": "Requires watchOS 11 or later on Apple Watch, and iOS/iPadOS 17.6 or later on iPhone and iPad.",
+  "tunerVocaSystemNote": "On iPhone and iPad, audio and tuning stop when you leave the app. Settings changes transfer later if the watch is disconnected.",
+  "tunerVocaClosing": "Ready for practice.<br>Nothing extra.",
+  "tunerVocaLocalTitle": "Settings stay with you",
+  "tunerVocaLocalBody": "Your settings are saved locally, so your next practice starts with your preferred tempo and tuning reference.",
+  "tunerVocaSupportTitle": "Microphone for tuning",
+  "tunerVocaSupportBody": "Audio is processed on the device and is not saved to an audio file. On Apple Watch, the microphone also stays active while the metronome runs.",
+  "tunerDescription": "Tune your instrument.<br>Keep the rhythm."
+});
+Object.assign(copy.en, {
+  tunerAltWatchSettings: 'Simple Tuner settings on Apple Watch',
+  tunerAltWatchMain: 'Simple Tuner on Apple Watch',
+  tunerAltSettings: 'Tuner and metronome settings on iPhone',
+  tunerAltMain: 'Tuner and metronome on iPhone'
+});
 // Russian copy lives in the HTML so the page remains readable without JavaScript.
+// Keep conjunctions and prepositions with the following word in both languages.
+const typographyWords = ["а", "и", "но", "да", "или", "либо", "зато", "однако", "чтобы", "чтоб", "если", "когда", "пока", "хотя", "поскольку", "потому", "поэтому", "как", "также", "тоже", "причём", "причем", "в", "во", "на", "с", "со", "к", "ко", "у", "о", "об", "обо", "от", "ото", "до", "из", "изо", "за", "по", "под", "подо", "над", "надо", "при", "про", "для", "без", "безо", "перед", "передо", "через", "между", "среди", "после", "около", "вокруг", "возле", "вдоль", "вместо", "кроме", "ради", "благодаря", "вопреки", "согласно", "сквозь", "and", "or", "but", "nor", "for", "yet", "so", "as", "if", "though", "although", "because", "while", "unless", "until", "whether", "than", "when", "before", "after", "since", "of", "in", "on", "at", "to", "by", "with", "without", "from", "into", "onto", "upon", "over", "under", "above", "below", "between", "among", "through", "across", "around", "about", "against", "during", "within", "beyond", "beside", "besides", "despite", "toward", "towards", "throughout"];
+const typographyPattern = new RegExp(`(?<![\\p{L}\\p{N}_/\\-])(${typographyWords.join('|')})[ \\t\\r\\n]+(?=[^\\s.,;:!?—–)\\]}])`, 'giu');
+function keepFunctionWordsTogether(html) {
+  const template = document.createElement('template');
+  template.innerHTML = html;
+  const walker = document.createTreeWalker(template.content, NodeFilter.SHOW_TEXT);
+  while (walker.nextNode()) {
+    const node = walker.currentNode;
+    if (!node.parentElement?.closest('script, style, pre, code, textarea')) {
+      node.textContent = node.textContent.replace(typographyPattern, '$1\u00a0');
+    }
+  }
+  return template.innerHTML;
+}
+Object.values(copy).forEach(translations => {
+  Object.keys(translations).forEach(key => {
+    translations[key] = keepFunctionWordsTogether(translations[key]);
+  });
+});
+
 document.querySelectorAll('[data-i18n]').forEach(el=>{const key=el.dataset.i18n;if(!(key in copy.ru))copy.ru[key]=el.innerHTML});
 document.querySelectorAll('[data-alt]').forEach(el=>{copy.ru[el.dataset.alt]=el.alt});
 const languageButton=document.getElementById('language-toggle');
@@ -77,8 +139,9 @@ function setLanguage(lang){
   languageButton.textContent=lang==='ru'?'EN':'RU';languageButton.setAttribute('aria-label',lang==='ru'?'Switch to English':'Переключить на русский');
   document.querySelector('[data-nav]')?.setAttribute('aria-label',lang==='ru'?'Навигация':'Navigation');
   const project=document.body.classList.contains('project-page');
-  document.title=document.body.classList.contains('privacy-page')?'Политика конфиденциальности — VocaWord':project?'VocaWord — Mikhail Nikipelov':lang==='ru'?'Михаил Никипелов — Product Designer':'Mikhail Nikipelov — Product Designer';
-  document.querySelector('meta[name="description"]').content=document.body.classList.contains('privacy-page')?'Политика конфиденциальности VocaWord: хранение данных, виджеты, Apple Watch и добровольная поддержка.':project?copy[lang].vocaIntro:lang==='ru'?'Михаил Никипелов — Senior Product Designer. Мобильные приложения, сложные B2B-системы и собственные проекты.':'Mikhail Nikipelov — Senior Product Designer. Mobile apps, complex B2B platforms, and personal projects.';
+  const appName=document.body.dataset.appName || 'VocaWord';
+  document.title=document.body.classList.contains('privacy-page')?`Политика конфиденциальности — ${appName}`:project?`${appName} — Mikhail Nikipelov`:lang==='ru'?'Михаил Никипелов — Product Designer':'Mikhail Nikipelov — Product Designer';
+  document.querySelector('meta[name="description"]').content=document.body.classList.contains('privacy-page')?`Политика конфиденциальности ${appName}: хранение и обработка данных.`:project?copy[lang][document.body.dataset.introKey || 'vocaIntro']:lang==='ru'?'Михаил Никипелов — Senior Product Designer. Мобильные приложения, сложные B2B-системы и собственные проекты.':'Mikhail Nikipelov — Senior Product Designer. Mobile apps, complex B2B platforms, and personal projects.';
   document.querySelector('[data-i18n="footerLocation"]')?.setAttribute('aria-label',lang==='ru'?'С любовью из Тбилиси':'With love from Tbilisi');
   updateThemeLabel();remember('language',lang);
   prepareCounters();
@@ -210,21 +273,35 @@ const vocaSprays = [
   ['hero', '#FF3572'], ['experience', '#FF8A28'],
   ['voca', '#FF4D36']
 ];
+const tunerWaveTextures = ['balanced', 'sparse', 'dense'];
+const tunerHorizontalTextures = ['swell', 'bursts', 'rhythm'];
 function prepareVocaHover() {
   document.querySelectorAll('.voca-hero, .voca-feature').forEach((section,index)=>{
     const [key,color]=vocaSprays[index % vocaSprays.length];
     section.dataset.hoverSection='voca';
     section.style.setProperty('--spray-color',color);
     if (!hoverPointer.matches || section.querySelector('.voca-hover-scene')) return;
-    section.style.setProperty('--spray-mask',`url("/assets/spray-${key}.webp")`);
+    const tuner = document.body.classList.contains('tuner-page');
+    const horizontal = tuner && index % 2 === 1;
+    const texture = horizontal
+      ? tunerHorizontalTextures[Math.floor(index / 2) % tunerHorizontalTextures.length]
+      : tunerWaveTextures[Math.floor(index / 2) % tunerWaveTextures.length];
+    if (tuner) section.dataset.waveform = horizontal ? 'horizontal' : 'circular';
+    const asset = horizontal ? `horizontal-${texture}` : `circular-${texture}`;
+    section.style.setProperty('--spray-mask', tuner
+      ? `image-set(url("/assets/waves/${asset}-600.webp") 1x, url("/assets/waves/${asset}-1200.webp") 2x)`
+      : `url("/assets/spray-${key}.webp")`);
     const scene=document.createElement('div');
     scene.className='hover-scene voca-hover-scene';
     scene.setAttribute('aria-hidden','true');
     const corner=document.createElement('div');
     corner.className='hover-corner-spray';
-    const lower=document.createElement('div');
-    lower.className='hover-corner-spray voca-lower-spray';
-    scene.append(corner,lower);
+    scene.append(corner);
+    if (!tuner) {
+      const lower=document.createElement('div');
+      lower.className='hover-corner-spray voca-lower-spray';
+      scene.append(lower);
+    }
     section.prepend(scene);
   });
 }
@@ -238,7 +315,7 @@ hoverPointer.addEventListener('change', prepareHoverDecorations);
 // Anchor the hero paint to the lower-left corner of its first phone at every size.
 const vocaHero=document.querySelector('.voca-hero');
 const firstHeroPhone=vocaHero?.querySelector('.voca-screens-hero .voca-screen');
-if(firstHeroPhone){
+if(firstHeroPhone && !document.body.classList.contains('tuner-page')){
   const positionHeroSpray=()=>{
     const section=vocaHero.getBoundingClientRect();
     const phone=firstHeroPhone.getBoundingClientRect();
@@ -299,7 +376,7 @@ function renderScreenshotMotion() {
       const front = layer.matches('.watch-settings-screens img:first-child') ||
         (layer.classList.contains('voca-screen') &&
           index === 1);
-      const speed = front ? 1 : 0.4;
+      const speed = layer.dataset.parallaxSpeed ? Number(layer.dataset.parallaxSpeed) : (front ? 1 : 0.4);
       const offset = reducedMotion.matches ? 0 : -progress * distance * speed;
       layer.style.setProperty('--screen-y', `${offset.toFixed(2)}px`);
     });

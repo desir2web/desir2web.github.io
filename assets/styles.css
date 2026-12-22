@@ -231,7 +231,7 @@
   .privacy-section p{max-width:none}
   .privacy-section ul{padding-left:24px}.privacy-section li+li{margin-top:10px}
   .privacy-section a{text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
-  @media(max-width:650px){.privacy-main{padding:28px 0 48px}.privacy-heading{padding-bottom:32px}.privacy-document{margin-top:32px;font-size:16px}.privacy-section h2{font-size:24px}.project-page .site-footer{flex-wrap:wrap}}
+  @media(max-width:650px){.privacy-main{padding:28px 0 48px}.privacy-heading{padding-bottom:32px}.privacy-heading h1{font-size:clamp(26px,8vw,34px)}.privacy-document{margin-top:32px;font-size:16px}.privacy-section h2{font-size:24px}.project-page .site-footer{flex-wrap:wrap}}
 }
 
 @layer refinement {

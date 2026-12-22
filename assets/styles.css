@@ -510,3 +510,7 @@
     .tuner-page .voca-hero-grid{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:40px}
   }
 }
+
+@layer refinement {
+  .tuner-page .voca-hero{--accent:#ADFF32;--spray-color:#ADFF32}
+}

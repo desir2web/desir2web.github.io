@@ -278,10 +278,10 @@ const tunerHorizontalTextures = ['swell', 'bursts', 'rhythm'];
 function prepareVocaHover() {
   document.querySelectorAll('.voca-hero, .voca-feature').forEach((section,index)=>{
     const [key,color]=vocaSprays[index % vocaSprays.length];
-    section.dataset.hoverSection='voca';
-    section.style.setProperty('--spray-color',color);
-    if (!hoverPointer.matches || section.querySelector('.voca-hover-scene')) return;
     const tuner = document.body.classList.contains('tuner-page');
+    section.dataset.hoverSection='voca';
+    section.style.setProperty('--spray-color', tuner && index === 0 ? '#ADFF32' : color);
+    if (!hoverPointer.matches || section.querySelector('.voca-hover-scene')) return;
     const horizontal = tuner && index % 2 === 1;
     const texture = horizontal
       ? tunerHorizontalTextures[Math.floor(index / 2) % tunerHorizontalTextures.length]
